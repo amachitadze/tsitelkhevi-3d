@@ -12,7 +12,7 @@ function patch(x0,z0,size,n){const G=grid(n),w=n+1,st=size/n,t=w*w+G.sk.length,P
 export class Terrain{
  constructor(scene){this.s=scene;this.b=[];for(let j=0;j<8;j++)for(let i=0;i<10;i++){const x=X0+i*600,z=Z0+j*600,m=patch(x,z,600,40);scene.add(m);const t=[];for(let q=0;q<3;q++)for(let p=0;p<3;p++)t.push({x:x+p*200,z:z+q*200,m:{}});this.b.push({x,z,m,t})}}
  update(x,z,y){const alt=Math.max(0,y-height(x,z));for(const B of this.b){const d=Math.hypot(Math.max(B.x-x,0,x-B.x-600),Math.max(B.z-z,0,z-B.z-600))+alt*.6,near=d<620;let ok=near;
-   if(near)for(const t of B.t){const e=Math.hypot(Math.max(t.x-x,0,x-t.x-200),Math.max(t.z-z,0,z-t.z-200))+alt*.8,n=e<170?80:e<420?40:20;t.want=n;if(!t.m[n]&&!t.q){t.q=1;job(e*.01,()=>{const m=patch(t.x,t.z,200,n);m.visible=false;t.m[n]=m;this.s.add(m);t.q=0})}t.use=t.m[n]||t.m[40]||t.m[20]||t.m[80];if(!t.use)ok=false}
+   if(near)for(const t of B.t){const e=Math.hypot(Math.max(t.x-x,0,x-t.x-200),Math.max(t.z-z,0,z-t.z-200))+alt*.8,n=e<85?80:e<330?40:20;t.want=n;if(!t.m[n]&&!t.q){t.q=1;job(e*.01,()=>{const m=patch(t.x,t.z,200,n);m.visible=false;t.m[n]=m;this.s.add(m);t.q=0})}t.use=t.m[n]||t.m[40]||t.m[20]||t.m[80];if(!t.use)ok=false}
    B.m.visible=!ok;for(const t of B.t){for(const k in t.m){const m=t.m[k];m.visible=ok&&m===t.use;if(!near&&d>1500){this.s.remove(m);m.geometry.dispose();delete t.m[k]}}}}}
 }
 export async function surroundings(scene,farScene){const n=241,st=125,P=new Float32Array(n*n*3),h=(i,j)=>{const k=(j*n+i)*4;return(D.f1.d[k]*256+D.f1.d[k+1])/20};for(let j=0;j<n;j++)for(let i=0;i<n;i++)P.set([-15000+i*st,h(i,j),-15000+j*st],(j*n+i)*3);
@@ -27,9 +27,9 @@ const NRM=[0,1,0];
 export function roadsIn(b,x0,z0){b.at(0,0,0,0);b.sd=0;for(const R of D.roads){const P=R.P,h=R.w/2,main=R.rank===0,pav=R.p;for(let i=1;i<P.length;i++){const a=P[i-1],c=P[i];if(a[0]<x0||a[0]>=x0+200||a[1]<z0||a[1]>=z0+200)continue;
    const nr=(k)=>{const u=P[Math.max(0,k-1)],v=P[Math.min(P.length-1,k+1)],m=Math.hypot(v[0]-u[0],v[1]-u[1])||1;return[-(v[1]-u[1])/m,(v[0]-u[0])/m]},n0=nr(i-1),n1=nr(i),s0=R.D[i-1],s1=R.D[i];
    const strip=(o0,o1,dy0,dy1,c0,c1,l,k,sc=.22)=>{const q=[[a,n0,o0,s0,c0,dy0],[a,n0,o1,s0,c1,dy1],[c,n1,o1,s1,c1,dy1],[c,n1,o0,s1,c0,dy0]].map(([p,n,o,s,co,dy])=>b.v([p[0]+n[0]*o,p[2]+R.lift+dy,p[1]+n[1]*o],NRM,o*sc+R.rank*.37,s*sc,co,l));b.i.push(q[0],q[1],q[2],q[0],q[2],q[3])};
-   if(pav){const g=main?.92:.8+hash(i>>3,R.rank)*.12,A=[g,g,g*.98],E=[g*.86,g*.84,g*.78];const w=[-h,-h+.5,0,h-.5,h];strip(w[0],w[1],-.02,0,E,A,L.asphalt);strip(w[1],0,0,.05,A,A,L.asphalt);strip(0,w[3],.05,0,A,A,L.asphalt);strip(w[3],w[4],0,-.02,A,E,L.asphalt);
-    const sh=main?1.5:.7,G=[.95,.9,.8],T=[.5,.52,.3];strip(-h-sh,-h,-.1,-.02,T,G,L.gravel);strip(h,h+sh,-.02,-.1,G,T,L.gravel);
-    if(main){const W=[.95,.95,.93];if((i>>1)%2)strip(-.06,.06,.062,.062,W,W,L.plain);strip(-h+.35,-h+.47,.012,.012,W,W,L.plain);strip(h-.47,h-.35,.012,.012,W,W,L.plain)}}
+   if(pav){const g=main?.95:.8+hash(i>>3,R.rank)*.12,A=main?[.80,.735,.675]:[g,g*.95,g*.88],E=main?[.7,.63,.54]:[g*.88,g*.83,g*.72];const w=[-h,-h+.5,0,h-.5,h];strip(w[0],w[1],-.02,0,E,A,L.asphalt);strip(w[1],0,0,.05,A,A,L.asphalt);strip(0,w[3],.05,0,A,A,L.asphalt);strip(w[3],w[4],0,-.02,A,E,L.asphalt);
+    const sh=main?1.15:.7,G=[.95,.9,.8],T=[.5,.52,.3];strip(-h-sh,-h,-.1,-.02,T,G,L.gravel);strip(h,h+sh,-.02,-.1,G,T,L.gravel);
+    if(main){const W=[.95,.95,.93];if(i%5)strip(-.05,.05,.062,.062,W,W,L.plain);const C=[.36,.345,.31];strip(-h-sh-.28,-h-sh,-.03,-.03,C,C,L.block,.6);strip(h+sh,h+sh+.28,-.03,-.03,C,C,L.block,.6)}}
    else{const G=[1,.95,.86],K=[.72,.67,.58],T=[.52,.56,.34],soil=R.rank>=5?L.soil:L.gravel;strip(-h-.5,-h+.25,-.09,0,T,G,L.gravel);strip(-h+.25,-h*.42,0,-.03,G,K,soil);strip(-h*.42,-.25,-.03,.03,K,T,soil);{const V=[.34,.42,.2];strip(-.3,.3,.03,.03,V,V,L.soil)};strip(.25,h*.42,.03,-.03,T,K,soil);strip(h*.42,h-.25,-.03,0,K,G,soil);strip(h-.25,h+.5,0,-.09,G,T,L.gravel)}
    if(i===1||i===P.length-1){const p=i===1?a:c,co=pav?[.9,.9,.88]:[.9,.86,.77],o=b.v([p[0],p[2]+R.lift-.006,p[1]],NRM,0,0,co,pav?L.asphalt:L.gravel);for(let k=0;k<=10;k++){const A=k/10*Math.PI*2,x=Math.cos(A)*h,z=Math.sin(A)*h;b.v([p[0]+x,p[2]+R.lift-.012,p[1]+z],NRM,x*.22,z*.22,co,pav?L.asphalt:L.gravel);if(k)b.i.push(o,o+k+1,o+k)}}
   }}}

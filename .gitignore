@@ -6,3 +6,6 @@ node_modules/
 /assets-in/
 /photos/
 *.log
+/assets-src/
+site/_job.js
+site/_dev.html

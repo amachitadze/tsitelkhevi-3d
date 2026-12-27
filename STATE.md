@@ -19,3 +19,10 @@
 - Local repo ready (branch main), not pushed: gh sign-in on this computer is expired.
 - Keys only as Actions Secrets: SKETCHFAB_TOKEN, FREESOUND_TOKEN, MAPILLARY_TOKEN; used by .github/workflows/assets.yml.
 - The project site itself lists Google Maps/Street View/Earth as not allowed.
+
+## 2026-12-28, v5
+- Keys work as Actions Secrets. Sketchfab: VAZ-2104 and Niva baked by tools/cars-bake.mjs (sources in assets-src/, not in git; run the `get` workflow again to fetch them) -> models.json + tex/cars.jpg. The van and bicycle downloads are not used.
+- Freesound: 9 recordings in site/snd, synth stays as a fallback in sound.js; list in tools/sounds.json.
+- Mapillary: 201 + 110 photos (bumbeishvili, 2025), main road only, looked at by eye; no pixels in the repo or game. Notes became SEG in street.js, landmarks/roadside.js, gardens in main.js, brick houses in buildings.js.
+- Rides: max 423 calls, 2.20M tris (limit 2.2M: no headroom), tile job 5.2 ms, 0 jumps. 3 houses at the south edge still slightly buried.
+- Not checked: how the sounds are heard (levels only), real phone, live fps, signed-out opening, pages workflow. Side streets have no photos.

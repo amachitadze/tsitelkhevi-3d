@@ -37,7 +37,7 @@ function index(){for(const R of D.roads)for(let i=1;i<R.P.length;i++)putLine(R.P
  for(const b of D.real)for(let i=0;i<b.P.length;i++)putLine(b.P[i],b.P[(i+1)%b.P.length],{k:'seg',a:b.P[i],b:b.P[(i+1)%b.P.length],r:.3})}
 export const segNear=(x,z,a,b)=>{const dx=b[0]-a[0],dz=b[1]-a[1],t=clamp(((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz||1),0,1);return[Math.hypot(x-a[0]-dx*t,z-a[1]-dz*t),t]};
 export function road(x,z){let best=null,bd=1e9;for(const o of around(x,z))if(o.k==='road'){const a=o.R.P[o.i-1],b=o.R.P[o.i],[d,t]=segNear(x,z,a,b),e=d-o.R.w/2;if(e<bd){bd=e;best={d:e,R:o.R,i:o.i,t,y:lerp(a[2],b[2],t)+o.R.lift,br:a[3]&&b[3]}}}return best}
-export function surface(x,z){const g=height(x,z),r=road(x,z);return r&&r.d<.3?Math.max(g,r.y):g}
+export function surface(x,z){const g=height(x,z),r=road(x,z);return r&&r.d<1.6?Math.max(g,r.d<.3?r.y:lerp(r.y,g,(r.d-.3)/1.3)):g}
 export const inPoly=(P,x,z)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++)if((P[i][1]>z)!=(P[j][1]>z)&&x<(P[j][0]-P[i][0])*(z-P[i][1])/(P[j][1]-P[i][1])+P[i][0])c=!c;return c};
 export const centre=P=>[P.reduce((a,p)=>a+p[0],0)/P.length,P.reduce((a,p)=>a+p[1],0)/P.length];
 // ---- layers of the shared texture array

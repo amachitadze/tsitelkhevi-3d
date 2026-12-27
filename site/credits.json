@@ -177,6 +177,129 @@
   ]
  },
  {
+  "group": "მანქანები",
+  "name": "VAZ-2104 FREE",
+  "author": "sMoKi, Sketchfab",
+  "url": "https://sketchfab.com/3d-models/vaz-2104-free-ba563a31b4754a66a5f0e7f893145922",
+  "license": "CC BY 4.0 (creativecommons.org/licenses/by/4.0)",
+  "changed": "შემცირდა სამკუთხედები და ტექსტურა, საღებავს ფერი ეცვლება, ნომერი წაიშალა",
+  "files": [
+   "data/models.json",
+   "tex/cars.jpg"
+  ]
+ },
+ {
+  "group": "მანქანები",
+  "name": "Lada Niva",
+  "author": "Greg McKechnie, Sketchfab",
+  "url": "https://sketchfab.com/3d-models/lada-niva-26ebf5872bce4ff4ad2baee41882d6b2",
+  "license": "CC BY 4.0 (creativecommons.org/licenses/by/4.0)",
+  "changed": "შემცირდა სამკუთხედები და ტექსტურა, მოშორდა სალონი, საღებავს ფერი ეცვლება, ნომერი წაიშალა",
+  "files": [
+   "data/models.json",
+   "tex/cars.jpg"
+  ]
+ },
+ {
+  "group": "ხმები",
+  "name": "Fast bicycle ride 3",
+  "author": "unfa, Freesound",
+  "url": "https://freesound.org/people/unfa/sounds/160158/",
+  "license": "CC0 1.0",
+  "changed": "მოიჭრა, გახდა ერთარხიანი MP3, გათანაბრდა ხმის დონე",
+  "files": [
+   "snd/ride.mp3"
+  ]
+ },
+ {
+  "group": "ხმები",
+  "name": "bicycle_bell.wav",
+  "author": "madvedj, Freesound",
+  "url": "https://freesound.org/people/madvedj/sounds/380694/",
+  "license": "CC0 1.0",
+  "changed": "მოიჭრა, გახდა ერთარხიანი MP3, გათანაბრდა ხმის დონე",
+  "files": [
+   "snd/bell.mp3"
+  ]
+ },
+ {
+  "group": "ხმები",
+  "name": "bees and birds 170601_1190.wav",
+  "author": "klankbeeld, Freesound",
+  "url": "https://freesound.org/people/klankbeeld/sounds/397069/",
+  "license": "CC BY 4.0 (creativecommons.org/licenses/by/4.0)",
+  "changed": "მოიჭრა, გახდა ერთარხიანი MP3, გათანაბრდა ხმის დონე",
+  "files": [
+   "snd/birds.mp3"
+  ]
+ },
+ {
+  "group": "ხმები",
+  "name": "Rooster Crowing",
+  "author": "pooky1, Freesound",
+  "url": "https://freesound.org/people/pooky1/sounds/556913/",
+  "license": "CC0 1.0",
+  "changed": "მოიჭრა, გახდა ერთარხიანი MP3, გათანაბრდა ხმის დონე",
+  "files": [
+   "snd/rooster.mp3"
+  ]
+ },
+ {
+  "group": "ხმები",
+  "name": "Mucche al pascolo_Cowbells and lowing",
+  "author": "lascia, Freesound",
+  "url": "https://freesound.org/people/lascia/sounds/646637/",
+  "license": "CC0 1.0",
+  "changed": "მოიჭრა, გახდა ერთარხიანი MP3, გათანაბრდა ხმის დონე",
+  "files": [
+   "snd/cows.mp3"
+  ]
+ },
+ {
+  "group": "ხმები",
+  "name": "Barking dogs",
+  "author": "Mafon2, Freesound",
+  "url": "https://freesound.org/people/Mafon2/sounds/676407/",
+  "license": "CC0 1.0",
+  "changed": "მოიჭრა, გახდა ერთარხიანი MP3, გათანაბრდა ხმის დონე",
+  "files": [
+   "snd/dogs.mp3"
+  ]
+ },
+ {
+  "group": "ხმები",
+  "name": "Flowing river.",
+  "author": "Tom_Kaszuba, Freesound",
+  "url": "https://freesound.org/people/Tom_Kaszuba/sounds/660252/",
+  "license": "CC0 1.0",
+  "changed": "მოიჭრა, გახდა ერთარხიანი MP3, გათანაბრდა ხმის დონე",
+  "files": [
+   "snd/river.mp3"
+  ]
+ },
+ {
+  "group": "ხმები",
+  "name": "Wind Blows",
+  "author": "Tomentum+, Freesound",
+  "url": "https://freesound.org/people/Tomentum+/sounds/716980/",
+  "license": "CC0 1.0",
+  "changed": "მოიჭრა, გახდა ერთარხიანი MP3, გათანაბრდა ხმის დონე",
+  "files": [
+   "snd/leaves.mp3"
+  ]
+ },
+ {
+  "group": "ხმები",
+  "name": "Crickets, very distant barks summer night.wav",
+  "author": "Daphne_in_Wonderland, Freesound",
+  "url": "https://freesound.org/people/Daphne_in_Wonderland/sounds/383479/",
+  "license": "CC0 1.0",
+  "changed": "მოიჭრა, გახდა ერთარხიანი MP3, გათანაბრდა ხმის დონე",
+  "files": [
+   "snd/night.mp3"
+  ]
+ },
+ {
   "group": "კოდი და შრიფტი",
   "name": "three.js r188",
   "author": "three.js-ის ავტორები",
@@ -201,7 +324,7 @@
  },
  {
   "group": "საკუთარი",
-  "name": "სახლები, ხეები, ადამიანები, ცხოველები, მანქანები, ხმა, კრამიტის, ფანჯრისა და ფოთლის ტექსტურები",
+  "name": "სახლები, ღობეები, ხეები, ადამიანები, ცხოველები, სედანი და ფურგონი, სათადარიგო ხმები, კრამიტის, ფანჯრისა და ფოთლის ტექსტურები",
   "author": "შექმნილია ამ თამაშისთვის კოდით (Claude)",
   "url": "",
   "license": "თამაშის ნაწილი",

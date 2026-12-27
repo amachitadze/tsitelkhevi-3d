@@ -1,6 +1,6 @@
 // site/ -> dist/ plus credits.json and credits.html; checks that nothing loads from another site
 import fs from 'fs';import path from 'path';
-const P=[['asphalt','gravel','grass','forest','soil','plaster','metal','block','stone','wood','bark']],tex=JSON.parse(fs.readFileSync('data/tex.json')).filter(t=>P[0].includes(t.file));
+const P=[['asphalt','gravel','grass','forest','soil','plaster','metal','block','stone','wood','bark']],tex=JSON.parse(fs.readFileSync('tools/tex.json')).filter(t=>P[0].includes(t.file));
 const C=[
 {group:'რუკა',name:'Overture Maps, გამოშვება 2026-12-16.0',author:'Overture Maps Foundation და მონაცემთა ავტორები',url:'https://overturemaps.org',license:'ODbL 1.0 / CDLA Permissive 2.0',changed:'მოიჭრა ტერიტორიაზე, გამოვიყენეთ შენობების, გზებისა და წყლის შესადარებლად და დასათვლელად',files:['data/world.json']},
 {group:'რუკა',name:'OpenStreetMap',author:'© OpenStreetMap-ის მონაწილეები',url:'https://www.openstreetmap.org/copyright',license:'ODbL 1.0',changed:'მრუდები გაგლუვდა, დაემატა სიმაღლე, სიგანე, ხიდების აწევა',files:['data/world.json','outline.geojson']},

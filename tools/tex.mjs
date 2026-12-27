@@ -5,4 +5,4 @@ const W={asphalt:['asphalt_02','asphalt_04'],gravel:['gravel_road','gravel_floor
 const out=[];await Promise.all(Object.entries(W).map(async([k,c])=>{const id=c.find(i=>L[i]);if(!id)return console.log('MISSING',k,Object.keys(L).filter(i=>i.includes(k)).slice(0,20).join());
  const f=await(await fetch('https://api.polyhaven.com/files/'+id,{headers:H})).json();const g=async(m,s)=>{const u=f[m]?.['1k']?.jpg?.url;if(!u)return console.log('no',m,id);const b=Buffer.from(await(await fetch(u,{headers:H})).arrayBuffer());fs.writeFileSync(`site/tex/${k}${s}.jpg`,b);return b.length};
  const s=await Promise.all([g('Diffuse',''),g('nor_gl','_n')]);out.push({file:k,id,name:L[id].name,author:Object.keys(L[id].authors||{}).join(', ')});console.log(k,id,s.join())}));
-fs.writeFileSync('data/tex.json',JSON.stringify(out));
+fs.writeFileSync('tools/tex.json',JSON.stringify(out));

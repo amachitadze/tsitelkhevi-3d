@@ -1,10 +1,85 @@
 {
  "sketchfab": [
-  {"id": "vaz2104", "uid": "ba563a31b4754a66a5f0e7f893145922"},
-  {"id": "niva", "uid": "26ebf5872bce4ff4ad2baee41882d6b2"},
-  {"id": "van", "uid": "4d7e7de43c6149448d13881f06e903d5"},
-  {"id": "bicycle", "uid": "e559f6bccecf44a2b73e1da8ffce6b66"}
+  {
+   "id": "vaz2104",
+   "uid": "ba563a31b4754a66a5f0e7f893145922"
+  },
+  {
+   "id": "niva",
+   "uid": "26ebf5872bce4ff4ad2baee41882d6b2"
+  },
+  {
+   "id": "van",
+   "uid": "4d7e7de43c6149448d13881f06e903d5"
+  },
+  {
+   "id": "bicycle",
+   "uid": "e559f6bccecf44a2b73e1da8ffce6b66"
+  }
  ],
- "freesound": [],
- "mapillary": {"bbox": [42.7210, 42.0804, 42.7792, 42.1117], "limit": 200}
+ "freesound": [
+  {
+   "id": "ride",
+   "uid": 160158,
+   "from": 8,
+   "secs": 24
+  },
+  {
+   "id": "bell",
+   "uid": 380694,
+   "from": 0,
+   "secs": 8
+  },
+  {
+   "id": "birds",
+   "uid": 397069,
+   "from": 0,
+   "secs": 20
+  },
+  {
+   "id": "rooster",
+   "uid": 556913,
+   "from": 0,
+   "secs": 6
+  },
+  {
+   "id": "cows",
+   "uid": 646637,
+   "from": 0,
+   "secs": 40
+  },
+  {
+   "id": "dogs",
+   "uid": 676407,
+   "from": 0,
+   "secs": 30
+  },
+  {
+   "id": "river",
+   "uid": 660252,
+   "from": 5,
+   "secs": 20
+  },
+  {
+   "id": "leaves",
+   "uid": 716980,
+   "from": 2,
+   "secs": 24
+  },
+  {
+   "id": "night",
+   "uid": 383479,
+   "from": 5,
+   "secs": 30
+  }
+ ],
+ "mapillary": {
+  "bbox": [
+   42.7455,
+   42.085,
+   42.7785,
+   42.0965
+  ],
+  "limit": 110
+ }
 }

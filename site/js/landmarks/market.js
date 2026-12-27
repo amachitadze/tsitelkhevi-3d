@@ -1,0 +1,5 @@
+import{L,rgb,face,solid,board,centre,D,hash}from'./util.js';
+export default{id:'market',name:'ბაზარი',lon:42.76105,lat:42.08973,r:19,hard:1,real:'ადგილი და კონტური რუკიდან, დახლები მიახლოებული',build(b,y){const f=face(...this.p,14);b.at(f.x,y(f.x,f.z),f.z,f.a);const G=[[.75,.1,.06],[.85,.45,.05],[.25,.5,.1],[.75,.7,.12],[.3,.1,.28],[.5,.65,.2]];
+ for(let r=0;r<2;r++){const z=-6+r*9;for(let i=0;i<=5;i++)for(const s of[-1.5,1.5])b.tube([-11+i*4.4,-.4,z+s],[-11+i*4.4,2.7,z+s],.05,[.35,.42,.4],L.plain,6);b.quad([-11.6,2.6,z+2.1],[11.6,2.6,z+2.1],[11.6,3.15,z],[-11.6,3.15,z],rgb(r?0x4d7f66:0x8f979a),L.metal,[.4]).quad([11.6,2.6,z-2.1],[-11.6,2.6,z-2.1],[-11.6,3.15,z],[11.6,3.15,z],rgb(r?0x4d7f66:0x8f979a),L.metal,[.4]);
+  for(let i=0;i<5;i++){const x=-8.8+i*4.4;b.box(x,0,z,3.6,.85,1.2,rgb(0x93805f),L.wood,.6);for(let k=0;k<5;k++){const c=G[hash(i,r,k)*6|0];b.box(x-1.4+k*.7,.85,z,.6,.18,.9,rgb(0x9a7b50),L.wood,1);for(let q=0;q<6;q++)b.box(x-1.58+k*.7+(q%3)*.18,.98,z-.2+(q/3|0)*.36,.15,.14,.15,c,L.plain)}}}
+ board(b,0,2.5,8.4,4.2,.55,0);solid(f.x-Math.sin(-f.a)*0,f.z,f.a,.1,.1);for(const z of[-6,3]){const q=b.w(0,0,z);solid(q[0],q[2],f.a,22,1.6)}}};

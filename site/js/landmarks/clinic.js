@@ -1,0 +1,2 @@
+import{L,rgb,face,solid,board,block,bench}from'./util.js';
+export default{id:'clinic',name:'ამბულატორია',lon:42.7620885,lat:42.0894734,r:12,hard:1,real:'წერტილი რუკიდან, შენობა მიახლოებული',build(b,y){const f=face(...this.p,11);b.at(f.x,y(f.x,f.z),f.z,f.a);block(b,14,8,1,3.3,rgb(0xe9ebe6),[rgb(0x9a4236),L.metal],5,2);for(const[w,h]of[[.9,.28],[.28,.9]])b.box(4.6,2.85+(.9-h)/2,4.06,w,h,.06,[.85,.05,.05],L.plain);board(b,0,3.0,4.1,3.6,.48,2,0);b.box(0,-.35,5,2.4,.55,1.9,[.7,.7,.67],L.plain);bench(b,-4,5.4);solid(f.x,f.z,f.a,14.2,8.2)}};

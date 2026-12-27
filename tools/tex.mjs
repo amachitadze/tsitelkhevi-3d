@@ -1,0 +1,8 @@
+// Poly Haven CC0 textures: 1k diffuse + normal
+import fs from 'fs';const H={'user-agent':'texture-fetch/1.0'};
+const L=await(await fetch('https://api.polyhaven.com/assets?t=textures',{headers:H})).json();
+const W={asphalt:['asphalt_02','asphalt_04'],gravel:['gravel_road','gravel_floor','gravel_floor_02'],grass:['leafy_grass','aerial_grass_rock','grass_path_2'],forest:['forest_leaves_02','forest_leaves_03','forest_floor'],soil:['brown_mud_leaves_01','brown_mud','dirt'],plaster:['beige_wall_001','painted_plaster_wall','plastered_wall'],metal:['corrugated_iron_02','corrugated_iron','corrugated_iron_03'],block:['concrete_block_wall','concrete_block_wall_02'],stone:['rock_wall_08','stone_wall','old_stone_wall'],wood:['weathered_brown_planks','wood_planks_grey','brown_planks_03'],pebble:['ganges_river_pebbles','river_small_rocks'],bark:['bark_brown_02','bark_brown_01']};
+const out=[];await Promise.all(Object.entries(W).map(async([k,c])=>{const id=c.find(i=>L[i]);if(!id)return console.log('MISSING',k,Object.keys(L).filter(i=>i.includes(k)).slice(0,20).join());
+ const f=await(await fetch('https://api.polyhaven.com/files/'+id,{headers:H})).json();const g=async(m,s)=>{const u=f[m]?.['1k']?.jpg?.url;if(!u)return console.log('no',m,id);const b=Buffer.from(await(await fetch(u,{headers:H})).arrayBuffer());fs.writeFileSync(`site/tex/${k}${s}.jpg`,b);return b.length};
+ const s=await Promise.all([g('Diffuse',''),g('nor_gl','_n')]);out.push({file:k,id,name:L[id].name,author:Object.keys(L[id].authors||{}).join(', ')});console.log(k,id,s.join())}));
+fs.writeFileSync('data/tex.json',JSON.stringify(out));

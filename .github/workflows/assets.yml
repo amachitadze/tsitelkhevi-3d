@@ -1,0 +1,36 @@
+name: assets
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: what to do
+        type: choice
+        options: [search, get, photos]
+        default: search
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - name: run
+        env:
+          SKETCHFAB_TOKEN: ${{ secrets.SKETCHFAB_TOKEN }}
+          FREESOUND_TOKEN: ${{ secrets.FREESOUND_TOKEN }}
+          MAPILLARY_TOKEN: ${{ secrets.MAPILLARY_TOKEN }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          set -o pipefail
+          node tools/assets.mjs "$MODE" | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: inputs.mode != 'search'
+        with:
+          name: ${{ inputs.mode }}
+          path: |
+            assets-in/
+            photos/
+          retention-days: 3
+          if-no-files-found: ignore

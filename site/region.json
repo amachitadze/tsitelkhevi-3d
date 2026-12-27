@@ -1,0 +1,118 @@
+{
+ "format": "georgia-3d/1",
+ "id": "c22248cfa3",
+ "name": {
+  "ka": "წითელხევი",
+  "en": "Tsitelkhevi"
+ },
+ "origin": [
+  42.7501,
+  42.096
+ ],
+ "bbox": [
+  42.721,
+  42.0804,
+  42.7792,
+  42.1117
+ ],
+ "outline": "outline.geojson",
+ "units": "metres, x east, y up, z south",
+ "start": {
+  "lon": 42.7612,
+  "lat": 42.0893,
+  "heading": 0
+ },
+ "entry": "index.html?at={lon},{lat},{heading}",
+ "exits": [
+  {
+   "lon": 42.76043,
+   "lat": 42.08624,
+   "heading": 278,
+   "road": "უსახელო გზა",
+   "y": 166.3,
+   "class": "residential"
+  },
+  {
+   "lon": 42.73658,
+   "lat": 42.09508,
+   "heading": 210,
+   "road": "უსახელო გზა",
+   "y": 136.3,
+   "class": "unclassified"
+  },
+  {
+   "lon": 42.77705,
+   "lat": 42.0865,
+   "heading": 59,
+   "road": "ბაღდათი — ვანი — დაფნარი",
+   "y": 206.3,
+   "class": "secondary"
+  },
+  {
+   "lon": 42.72754,
+   "lat": 42.10328,
+   "heading": 246,
+   "road": "ბაღდათი — ვანი — დაფნარი",
+   "y": 120.7,
+   "class": "secondary"
+  },
+  {
+   "lon": 42.7233,
+   "lat": 42.10926,
+   "heading": 308,
+   "road": "უსახელო გზა",
+   "y": 114.9,
+   "class": "residential"
+  },
+  {
+   "lon": 42.7705,
+   "lat": 42.08119,
+   "heading": 155,
+   "road": "უსახელო გზა",
+   "y": 183.6,
+   "class": "residential"
+  },
+  {
+   "lon": 42.77845,
+   "lat": 42.08375,
+   "heading": 110,
+   "road": "უსახელო გზა",
+   "y": 246.4,
+   "class": "residential"
+  },
+  {
+   "lon": 42.77572,
+   "lat": 42.08101,
+   "heading": 198,
+   "road": "უსახელო გზა",
+   "y": 240.4,
+   "class": "residential"
+  },
+  {
+   "lon": 42.7435,
+   "lat": 42.09219,
+   "heading": 249,
+   "road": "უსახელო გზა",
+   "y": 143,
+   "class": "residential"
+  },
+  {
+   "lon": 42.7548,
+   "lat": 42.08685,
+   "heading": 156,
+   "road": "უსახელო გზა",
+   "y": 165.7,
+   "class": "residential"
+  },
+  {
+   "lon": 42.72235,
+   "lat": 42.10585,
+   "heading": 161,
+   "road": "უსახელო გზა",
+   "y": 112.1,
+   "class": "residential"
+  }
+ ],
+ "credits": "credits.json",
+ "version": "1"
+}

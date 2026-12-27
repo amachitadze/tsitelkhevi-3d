@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ka"><head><meta charset="utf-8"><title>წითელხევი 3D</title>
+<meta name="claude:search" content="წითელხევი 3D (Tsitelkhevi): a first-person bicycle game set in a 1:1 model of a real village in Imereti, Georgia. The visitor rides real streets past houses, a river and the Ajameti forest, or flies over them, with a map, place search and a day and night clock.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+@font-face{font-family:Geo;src:url(lib/font.woff2) format("woff2");font-weight:100 900;unicode-range:U+10A0-10FF,U+1C90-1CBF,U+2D00-2D2F}
+:root{color-scheme:dark;--ink:#f6f2e6;--deep:#17281f;--hot:#ff5a43;--sun:#ffd76a}
+*{box-sizing:border-box;min-width:0}html,body{height:100%;margin:0;overflow:hidden;background:var(--deep);color:var(--ink);font:16px/1.45 Geo,"Segoe UI",system-ui,sans-serif}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:0}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;min-height:44px;border-radius:10px;padding:0 14px;background:#17281fd9}button:hover{background:#28453a}:focus-visible{outline:3px solid var(--sun);outline-offset:2px}[aria-pressed=true]{background:var(--hot);color:#25100b}[aria-pressed=true]:hover{background:#ff7561}
+.hud{position:fixed;opacity:0;transition:opacity .5s}.ready .hud{opacity:1}
+#tl{left:calc(16px + env(safe-area-inset-left));top:calc(14px + env(safe-area-inset-top));text-shadow:0 1px 6px #0009;pointer-events:none}#where{font-size:24px;font-weight:700;line-height:1.15;max-width:52vw}#alt{font-size:15px}
+#tr{right:calc(14px + env(safe-area-inset-right));top:calc(14px + env(safe-area-inset-top));display:grid;gap:8px;justify-items:end}#mini{width:148px;height:148px;border-radius:50%;border:3px solid var(--ink);cursor:pointer;display:block}
+#sp{left:calc(16px + env(safe-area-inset-left));bottom:calc(16px + env(safe-area-inset-bottom));text-shadow:0 1px 8px #000a;pointer-events:none;font-size:15px}#kmh{font-size:52px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;margin-right:6px}
+#bar2{left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:min(620px,calc(100vw - 260px))}
+.time{display:flex;align-items:center;gap:8px;background:#17281fd9;border-radius:10px;padding:0 12px;min-height:44px}.time input{width:120px;accent-color:var(--sun)}#hour{font-variant-numeric:tabular-nums}
+.sheet{position:fixed;inset:0 auto 0 0;width:min(440px,100vw);background:#17281ff5;padding:calc(18px + env(safe-area-inset-top)) 18px 18px;overflow:auto;z-index:5}.sheet h2{margin:0 0 10px;font-size:26px;line-height:1.1}.sheet .x{position:absolute;right:12px;top:calc(12px + env(safe-area-inset-top))}[hidden]{display:none!important}
+#q{width:100%;min-height:48px;border-radius:10px;border:2px solid #54705f;background:#0f1c16;padding:0 12px;margin:6px 0 8px;font-size:16px}#res{list-style:none;margin:0;padding:0}#res button{width:100%;text-align:left;background:none;border-radius:8px;padding:9px 10px}#res button:hover{background:#28453a}#res b{display:block}#res span{font-size:14px;color:#c1cfc3}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0 0 14px}dt{font-weight:700;color:var(--sun)}dd{margin:0}a{color:var(--sun)}
+#mapp{position:fixed;inset:0;z-index:6;background:var(--deep)}#big{width:100%;height:100%;cursor:crosshair;display:block}#mapp button{position:absolute;right:calc(14px + env(safe-area-inset-right));top:calc(14px + env(safe-area-inset-top))}#mapp p{position:absolute;left:14px;top:14px;margin:0;background:#17281fd9;padding:10px 14px;border-radius:10px;max-width:62vw}
+#stick,#air{display:none}#stick{left:calc(22px + env(safe-area-inset-left));bottom:calc(92px + env(safe-area-inset-bottom));width:128px;height:128px;border-radius:50%;background:#17281f80;border:2px solid #f6f2e699;touch-action:none}#knob{position:absolute;left:36px;top:36px;width:52px;height:52px;border-radius:50%;background:var(--ink)}
+#air{right:calc(16px + env(safe-area-inset-right));bottom:calc(96px + env(safe-area-inset-bottom));gap:8px;touch-action:none}
+@media(pointer:coarse){#stick{display:block}#air{display:grid}body:not(.fly) .fo{display:none}#sp{bottom:calc(228px + env(safe-area-inset-bottom))}#kmh{font-size:36px}}
+@media(max-width:760px){#bell{display:none}#stick,#air{bottom:calc(132px + env(safe-area-inset-bottom))}#bar2{width:calc(100vw - 16px);gap:6px}#mini{width:104px;height:104px}#where{font-size:19px}#bar2 button{padding:0 10px;font-size:14px}.time{padding:0 8px}.time input{width:60px}@media(pointer:coarse){#sp{bottom:calc(270px + env(safe-area-inset-bottom))}}@media(pointer:fine){#sp{bottom:120px}}}
+#load{position:fixed;inset:0;z-index:9;display:grid;align-content:end;padding:0 clamp(20px,6vw,90px) clamp(40px,9vh,100px);background:linear-gradient(#8fb6cf 0,#d9dfd2 46%,#48684a 46.2%,#2c4a35 62%,#17281f 100%)}#load h1{margin:0;font-size:clamp(44px,9vw,104px);line-height:1;font-weight:800}#load p{margin:12px 0 18px;max-width:46ch;font-size:18px}#load i{display:block;height:6px;max-width:460px;background:#0006;border-radius:3px;overflow:hidden}#bar{display:block;height:100%;width:3%;background:var(--sun);transition:width .3s}#load.bad i{display:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<canvas id="c" tabindex="0" aria-label="წითელხევის 3D ხედი"></canvas>
+<div id="load"><h1>წითელხევი</h1><p id="msg">ნამდვილი სოფელი იმერეთში, 1:1 მასშტაბით. იტვირთება რუკა…</p><i><span id="bar"></span></i></div>
+<div class="hud" id="tl"><div id="where"></div><div id="alt"></div></div>
+<div class="hud" id="tr"><canvas id="mini" width="296" height="296" role="button" aria-label="დიდი რუკა"></canvas></div>
+<div class="hud" id="sp"><span id="kmh">0</span>კმ/სთ</div>
+<div class="hud" id="bar2"><button id="fly" aria-pressed="false"><span id="flyt">გადაფრენა</span></button><button id="mapb">რუკა</button><button id="places">ადგილები</button><label class="time"><span id="hour">10:12</span><input id="clock" type="range" min="0" max="23.9" step=".1" value="10.2" aria-label="დღის დრო"></label><button id="bell">ზარი</button><button id="mute" aria-pressed="false">უხმოდ</button><button id="help">დახმარება</button></div>
+<div class="hud" id="stick" aria-hidden="true"><div id="knob"></div></div><div class="hud" id="air"><button id="fast">სწრაფად</button><button id="up" class="fo">მაღლა</button><button id="down" class="fo">დაბლა</button></div>
+<section class="sheet" id="list" hidden><button class="x" data-x>დახურვა</button><h2>ადგილები</h2><label for="q">მოძებნე ადგილი ან ქუჩა</label><input id="q" autocomplete="off"><ul id="res"></ul></section>
+<section class="sheet" id="info" hidden><button class="x" data-x>დახურვა</button><h2>როგორ იარო</h2><dl><dt>W ან ↑</dt><dd>პედალი</dd><dt>S ან ↓</dt><dd>მუხრუჭი</dd><dt>A, D</dt><dd>მოხვევა</dd><dt>Shift</dt><dd>უფრო ძლიერად</dd><dt>თაგვი</dt><dd>დაჭერით მიმოიხედე</dd><dt>F</dt><dd>გადაფრენა და უკან</dd><dt>Q, E</dt><dd>ფრენისას მაღლა, დაბლა</dd><dt>M, T, B</dt><dd>რუკა, დრო, ზარი</dd></dl><h2>რა არის ნამდვილი</h2><p>ნამდვილია რელიეფი, გზები, მდინარეები, ტყის საზღვარი, მიწის ფერი და 71 შენობის კონტური. დანარჩენი სახლების ადგილი და სახურავის ფერი სატელიტურ სურათზეა ამოკითხული, დაახლოებით 10 მეტრის სიზუსტით.</p><p>სახლების ფორმა, ღობეები, ეზოები, ხეების ზუსტი ადგილი, ადამიანები და ცხოველები გამოგონილია, ადგილობრივი ტიპების მიხედვით.</p><p><a href="credits.html">მადლობა და წყაროები</a></p><button id="go">წავედით</button></section>
+<section id="mapp" hidden><canvas id="big"></canvas><p>დააჭირე რუკას და იქ გაჩნდები</p><button data-x>დახურვა</button></section>
+<script type="module" src="js/main.js"></script>
+</body></html>

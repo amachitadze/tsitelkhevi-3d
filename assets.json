@@ -1,0 +1,10 @@
+{
+ "sketchfab": [
+  {"id": "vaz2104", "uid": "ba563a31b4754a66a5f0e7f893145922"},
+  {"id": "niva", "uid": "26ebf5872bce4ff4ad2baee41882d6b2"},
+  {"id": "van", "uid": "4d7e7de43c6149448d13881f06e903d5"},
+  {"id": "bicycle", "uid": "e559f6bccecf44a2b73e1da8ffce6b66"}
+ ],
+ "freesound": [],
+ "mapillary": {"bbox": [42.7210, 42.0804, 42.7792, 42.1117], "limit": 200}
+}

@@ -1,0 +1,214 @@
+[
+ {
+  "group": "რუკა",
+  "name": "Overture Maps, გამოშვება 2026-12-16.0",
+  "author": "Overture Maps Foundation და მონაცემთა ავტორები",
+  "url": "https://overturemaps.org",
+  "license": "ODbL 1.0 / CDLA Permissive 2.0",
+  "changed": "მოიჭრა ტერიტორიაზე, გამოვიყენეთ შენობების, გზებისა და წყლის შესადარებლად და დასათვლელად",
+  "files": [
+   "data/world.json"
+  ]
+ },
+ {
+  "group": "რუკა",
+  "name": "OpenStreetMap",
+  "author": "© OpenStreetMap-ის მონაწილეები",
+  "url": "https://www.openstreetmap.org/copyright",
+  "license": "ODbL 1.0",
+  "changed": "მრუდები გაგლუვდა, დაემატა სიმაღლე, სიგანე, ხიდების აწევა",
+  "files": [
+   "data/world.json",
+   "outline.geojson"
+  ]
+ },
+ {
+  "group": "რელიეფი",
+  "name": "Terrain Tiles (Terrarium)",
+  "author": "Mapzen, Tilezen; SRTM, GMTED2010: USGS და NASA; ETOPO1: NOAA",
+  "url": "https://registry.opendata.aws/terrain-tiles/",
+  "license": "ღია მონაცემები, წყაროს მითითებით",
+  "changed": "გაგლუვდა, ჩაიჭრა მდინარეები, გასწორდა გზები და ეზოები",
+  "files": [
+   "data/height.png",
+   "data/far1.png",
+   "data/far.png"
+  ]
+ },
+ {
+  "group": "სატელიტი",
+  "name": "Sentinel-2 L2A, 2025-07-12 (S2C_38TLM)",
+  "author": "შეიცავს Copernicus Sentinel-ის შეცვლილ მონაცემებს, 2025; ESA; COG: Element 84",
+  "url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+  "license": "Copernicus-ის თავისუფალი ლიცენზია",
+  "changed": "შეიცვალა ფერი, მოიძებნა სახურავები, ტყე და ნახნავი",
+  "files": [
+   "data/ground.jpg",
+   "data/splat.png",
+   "data/far1.jpg",
+   "data/world.json"
+  ]
+ },
+ {
+  "group": "ტექსტურა",
+  "name": "Beige Wall 001 (beige_wall_001)",
+  "author": "Dimitrios Savva, Rico Cilliers, Poly Haven",
+  "url": "https://polyhaven.com/a/beige_wall_001",
+  "license": "CC0 1.0",
+  "changed": "დაპატარავდა 512 პიქსელამდე, გაერთგვაროვნდა ფერი",
+  "files": [
+   "tex/plaster.jpg"
+  ]
+ },
+ {
+  "group": "ტექსტურა",
+  "name": "Weathered Brown Planks (weathered_brown_planks)",
+  "author": "Dimitrios Savva, Rico Cilliers, Poly Haven",
+  "url": "https://polyhaven.com/a/weathered_brown_planks",
+  "license": "CC0 1.0",
+  "changed": "დაპატარავდა 512 პიქსელამდე, გაერთგვაროვნდა ფერი",
+  "files": [
+   "tex/wood.jpg",
+   "tex/wood_n.jpg"
+  ]
+ },
+ {
+  "group": "ტექსტურა",
+  "name": "Corrugated Iron 02 (corrugated_iron_02)",
+  "author": "Jenelle van Heerden, Sergej Majboroda, Poly Haven",
+  "url": "https://polyhaven.com/a/corrugated_iron_02",
+  "license": "CC0 1.0",
+  "changed": "დაპატარავდა 512 პიქსელამდე, გაერთგვაროვნდა ფერი",
+  "files": [
+   "tex/metal.jpg",
+   "tex/metal_n.jpg"
+  ]
+ },
+ {
+  "group": "ტექსტურა",
+  "name": "Bark Brown 02 (bark_brown_02)",
+  "author": "Rob Tuytel, Poly Haven",
+  "url": "https://polyhaven.com/a/bark_brown_02",
+  "license": "CC0 1.0",
+  "changed": "დაპატარავდა 512 პიქსელამდე, გაერთგვაროვნდა ფერი",
+  "files": [
+   "tex/bark.jpg"
+  ]
+ },
+ {
+  "group": "ტექსტურა",
+  "name": "Forest Leaves 02 (forest_leaves_02)",
+  "author": "Rob Tuytel, Poly Haven",
+  "url": "https://polyhaven.com/a/forest_leaves_02",
+  "license": "CC0 1.0",
+  "changed": "დაპატარავდა 512 პიქსელამდე, გაერთგვაროვნდა ფერი",
+  "files": [
+   "tex/forest.jpg"
+  ]
+ },
+ {
+  "group": "ტექსტურა",
+  "name": "Asphalt 02 (asphalt_02)",
+  "author": "Rob Tuytel, Poly Haven",
+  "url": "https://polyhaven.com/a/asphalt_02",
+  "license": "CC0 1.0",
+  "changed": "დაპატარავდა 512 პიქსელამდე, გაერთგვაროვნდა ფერი",
+  "files": [
+   "tex/asphalt.jpg",
+   "tex/asphalt_n.jpg"
+  ]
+ },
+ {
+  "group": "ტექსტურა",
+  "name": "Concrete Block Wall (concrete_block_wall)",
+  "author": "Charlotte Baglioni, Poly Haven",
+  "url": "https://polyhaven.com/a/concrete_block_wall",
+  "license": "CC0 1.0",
+  "changed": "დაპატარავდა 512 პიქსელამდე, გაერთგვაროვნდა ფერი",
+  "files": [
+   "tex/block.jpg",
+   "tex/block_n.jpg"
+  ]
+ },
+ {
+  "group": "ტექსტურა",
+  "name": "Gravel Road (gravel_road)",
+  "author": "Amal Kumar, Poly Haven",
+  "url": "https://polyhaven.com/a/gravel_road",
+  "license": "CC0 1.0",
+  "changed": "დაპატარავდა 512 პიქსელამდე, გაერთგვაროვნდა ფერი",
+  "files": [
+   "tex/gravel.jpg",
+   "tex/gravel_n.jpg"
+  ]
+ },
+ {
+  "group": "ტექსტურა",
+  "name": "Rock Wall 08 (rock_wall_08)",
+  "author": "Amal Kumar, Poly Haven",
+  "url": "https://polyhaven.com/a/rock_wall_08",
+  "license": "CC0 1.0",
+  "changed": "დაპატარავდა 512 პიქსელამდე, გაერთგვაროვნდა ფერი",
+  "files": [
+   "tex/stone.jpg",
+   "tex/stone_n.jpg"
+  ]
+ },
+ {
+  "group": "ტექსტურა",
+  "name": "Leafy Grass (leafy_grass)",
+  "author": "Charlotte Baglioni, Poly Haven",
+  "url": "https://polyhaven.com/a/leafy_grass",
+  "license": "CC0 1.0",
+  "changed": "დაპატარავდა 512 პიქსელამდე, გაერთგვაროვნდა ფერი",
+  "files": [
+   "tex/grass.jpg"
+  ]
+ },
+ {
+  "group": "ტექსტურა",
+  "name": "Brown Mud Leaves 01 (brown_mud_leaves_01)",
+  "author": "Rob Tuytel, Poly Haven",
+  "url": "https://polyhaven.com/a/brown_mud_leaves_01",
+  "license": "CC0 1.0",
+  "changed": "დაპატარავდა 512 პიქსელამდე, გაერთგვაროვნდა ფერი",
+  "files": [
+   "tex/soil.jpg"
+  ]
+ },
+ {
+  "group": "კოდი და შრიფტი",
+  "name": "three.js r188",
+  "author": "three.js-ის ავტორები",
+  "url": "https://threejs.org",
+  "license": "MIT",
+  "changed": "უცვლელი",
+  "files": [
+   "lib/three.module.js",
+   "lib/three.core.js"
+  ]
+ },
+ {
+  "group": "კოდი და შრიფტი",
+  "name": "Noto Sans Georgian",
+  "author": "The Noto Project Authors, Fontsource",
+  "url": "https://fontsource.org/fonts/noto-sans-georgian",
+  "license": "SIL OFL 1.1",
+  "changed": "უცვლელი",
+  "files": [
+   "lib/font.woff2"
+  ]
+ },
+ {
+  "group": "საკუთარი",
+  "name": "სახლები, ხეები, ადამიანები, ცხოველები, მანქანები, ხმა, კრამიტის, ფანჯრისა და ფოთლის ტექსტურები",
+  "author": "შექმნილია ამ თამაშისთვის კოდით (Claude)",
+  "url": "",
+  "license": "თამაშის ნაწილი",
+  "changed": "გარე მასალა არ გამოყენებულა",
+  "files": [
+   "js/",
+   "data/models.json"
+  ]
+ }
+]

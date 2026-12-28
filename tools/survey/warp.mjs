@@ -1,0 +1,1 @@
+import fs from'fs';const{T,G}=JSON.parse(fs.readFileSync('data/sv_warp.json'));export const warp=(x,z)=>{let w=1e-9,a=0,b=0;for(const g of G){const d=Math.hypot(g[0]-x,g[1]-z);if(d>160)continue;const k=Math.exp(-((d/45)**2));w+=k;a+=k*g[2];b+=k*g[3]}return[x+T[0]+a/w,z+T[1]+b/w]};

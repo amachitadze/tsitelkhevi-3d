@@ -36,3 +36,11 @@
 - Rides: max 426 calls, 2.09M tris, tile job 5.2-6.5 ms (goal 6), 0 stuck. Tyre gap 1-25 cm, never below ground. Longest gap in the main road's row: 59 m.
 - Not checked: real phone, live fps, sounds by ear, signed-out opening. Models carry real car brands.
 - Later fix: Eric, Carla and Claudia have a T rest pose; life.py turns limb and twist bones onto Nathan's rest pose before copying the walk (their upper arms had vanished into the body).
+
+## 2026-12-28, v7 (user: road is right, houses and their placement are not)
+- Main road rebuilt from 2009 Mapillary panoramas (workflow `assets`, mode survey). tools/survey/*.mjs: s2,s3 poses, points, labels; mvs dense walls; fit, order rectangles; look, miss, view crops; notes1/notes2/fence-notes = what I read from each crop; apply, align, warp, fence, fnote, export -> tools/survey/{houses,fences,poles,path}.json, which bake.mjs reads. The scripts were run from data/bs/ (their paths are relative to the repo root) and need the photo download, which is not in git.
+- Photo positions were 6.6 m off the mapped road (5.9 E, 2.9 N); align.mjs removes this, 1.4 m median left.
+- 228 measured houses (h.s, drawn by site/js/photohouses.js), 312 fences, 253 poles. All invented infill (~2870) is gone. Side streets: 1314 roof spots from Sentinel-2, fainter ones only along village streets.
+- pair.mjs + join.mjs put photo and game side by side from the same spot; 25 places viewed.
+- Known: depth of a house is guessed where no side wall was seen; 18 houses placed by outline only; one shed left out (stood on a road); fence kind is one per run.
+- Side streets have no open photos. The state registry orthophoto (maps.gov.ge) would show every roof, its reuse terms are unclear: ask the user.

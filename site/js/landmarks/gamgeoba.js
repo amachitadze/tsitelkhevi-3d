@@ -1,4 +1,2 @@
-import{L,rgb,face,solid,board,block,flag,bench}from'./util.js';
-export default{id:'gamgeoba',name:'სოფლის გამგეობა',lon:42.76088,lat:42.08894,r:18,hard:1,real:'ნაკვეთი რუკიდან, შენობის სახე მიახლოებული',build(b,y){const f=face(...this.p,15);b.at(f.x,y(f.x,f.z),f.z,f.a);block(b,19,10,2,3.2,rgb(0xe2d2a6),[rgb(0x9c4a36),L.tile],7,3);
- for(const x of[-2.4,2.4])b.tube([x,.3,6.9],[x,3.4,6.9],.17,[.88,.86,.8],L.plain,10);b.box(0,3.3,6.1,6,.28,2.6,[.86,.84,.78],L.plain,.4,'b');for(let k=0;k<3;k++)b.box(0,-.4,5.6+k*.34,5.6,.75-(k+1)*.16,.36,[.7,.68,.63],L.plain);board(b,0,3.62,7.2,5,.6,1,0);flag(b,-7.5,8.6);bench(b,6.5,8.2);solid(f.x,f.z,f.a,19.2,10.2);
- b.at(...(()=>{const q=b.w(13.4,0,2);return[q[0],y(q[0],q[2]),q[2]]})(),f.a);block(b,5.4,6,1,3,rgb(0xe8e4dc),[rgb(0x8b9494),L.metal],2,1);board(b,0,2.7,3.12,3.2,.5,9,0);solid(b.x,b.z,f.a,5.6,6.2)}};
+// the building itself is one of the measured ones (photohouses.js, kind "hall")
+export default{id:'gamgeoba',name:'კულტურის სახლი და გამგეობა',lon:42.760909,lat:42.088989,r:0,real:'ადგილი და კონტური რუკიდან, სახე ღია ქუჩის ფოტოებიდან',build(){}};

@@ -1,5 +1,125 @@
 {
- "sketchfab": [
+ "sketchfab": [],
+ "freesound": [
+  {
+   "id": "idle1",
+   "uid": 432304,
+   "secs": 90,
+   "fx": "anull"
+  },
+  {
+   "id": "ride1",
+   "uid": 361407,
+   "secs": 90,
+   "fx": "anull"
+  },
+  {
+   "id": "ride2",
+   "uid": 148868,
+   "secs": 90,
+   "fx": "anull"
+  },
+  {
+   "id": "ride3",
+   "uid": 450030,
+   "secs": 90,
+   "fx": "anull"
+  },
+  {
+   "id": "exh",
+   "uid": 517605,
+   "secs": 90,
+   "fx": "anull"
+  },
+  {
+   "id": "start1",
+   "uid": 679416,
+   "secs": 90,
+   "fx": "anull"
+  },
+  {
+   "id": "start2",
+   "uid": 119774,
+   "secs": 90,
+   "fx": "anull"
+  },
+  {
+   "id": "stop",
+   "uid": 368210,
+   "secs": 90,
+   "fx": "anull"
+  },
+  {
+   "id": "revs",
+   "uid": 450016,
+   "secs": 90,
+   "fx": "anull"
+  },
+  {
+   "id": "gravel",
+   "uid": 556002,
+   "secs": 90,
+   "fx": "anull"
+  },
+  {
+   "id": "grass",
+   "uid": 556042,
+   "secs": 90,
+   "fx": "anull"
+  },
+  {
+   "id": "asph1",
+   "uid": 455056,
+   "secs": 90,
+   "fx": "anull"
+  },
+  {
+   "id": "asph2",
+   "uid": 648336,
+   "secs": 90,
+   "fx": "anull"
+  },
+  {
+   "id": "asph3",
+   "uid": 637556,
+   "secs": 90,
+   "fx": "anull"
+  },
+  {
+   "id": "wing",
+   "uid": 836086,
+   "secs": 90,
+   "fx": "anull"
+  },
+  {
+   "id": "gopro",
+   "uid": 328101,
+   "secs": 90,
+   "fx": "anull"
+  },
+  {
+   "id": "takeoff",
+   "uid": 328102,
+   "secs": 90,
+   "fx": "anull"
+  }
+ ],
+ "mapillary": {
+  "bbox": [
+   42.7455,
+   42.085,
+   42.7785,
+   42.0965
+  ],
+  "limit": 110,
+  "survey": [
+   42.711,
+   42.0745,
+   42.789,
+   42.1175
+  ]
+ },
+ "sketchfab_done": [
   {
    "id": "carpack",
    "uid": "20f9af9b8a404d5cb022ac6fe87f21f5"
@@ -60,21 +180,5 @@
    "id": "palm",
    "uid": "d05c8ffb6ec64a7184c4b673e21f7224"
   }
- ],
- "freesound": [],
- "mapillary": {
-  "bbox": [
-   42.7455,
-   42.085,
-   42.7785,
-   42.0965
-  ],
-  "limit": 110,
-  "survey": [
-   42.711,
-   42.0745,
-   42.789,
-   42.1175
-  ]
- }
+ ]
 }

@@ -5,7 +5,7 @@
 //   node tools/assets.mjs photos            Mapillary pictures into photos/, for looking only, never shipped
 import fs from 'fs';import{execFileSync}from'child_process';
 const K={sf:process.env.SKETCHFAB_TOKEN,fs:process.env.FREESOUND_TOKEN,mp:process.env.MAPILLARY_TOKEN},A=JSON.parse(fs.readFileSync('assets.json','utf8')),mode=process.argv[2]||'search';
-const WANT={sketchfab:[],freesound:['motorcycle idle','motorcycle idle loop','motorcycle engine loop','motorcycle onboard riding','motorcycle constant speed','motorcycle single cylinder','motorbike engine steady','motorcycle start engine','motorcycle horn','scooter horn','footsteps asphalt','footsteps gravel walking','footsteps grass walking','wind in ears','paragliding wind','car pass by country road']};
+const WANT={sketchfab:[],freesound:['moped horn','motorbike horn beep','car horn short','car horn beep single','old car horn','vehicle horn honk close','car pass by 50 km/h','car passing village road']};
 const OK=l=>/^(cc0|cc-?by|by|attribution|creative commons 0)$/i.test(l||'')||/publicdomain\/zero|licenses\/by\/\d/i.test(l||'');
 const get=async(u,h={})=>{const r=await fetch(u,{headers:h});if(!r.ok)throw Error(new URL(u).host+' '+r.status);return r},js=async(u,h)=>(await get(u,h)).json();
 const need=(k,n)=>{if(!K[k]){console.log('- '+n+' is not set, skipped');return false}return true};

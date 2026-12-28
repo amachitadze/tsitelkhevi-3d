@@ -53,3 +53,13 @@
 - Rides: 385/438/427 calls, 1.78/1.91/1.92M tris, single building step max 2.3 ms (frame spikes to 12 ms when three tests run together, 8 ms alone), 0 stuck, 0 jumps.
 - Known: small unpaved lanes can lie up to about 4 m beside the photo; the tiles date from 2022 or earlier; some roofs under trees are missed.
 - Not checked: real phone, live fps, sounds by ear, signed-out opening.
+
+## 2026-12-28, v9: private photo edition (user: no invention, real pictures; private only)
+- site/js/real.js, on only with `<html data-real>` or `?real`. Flying: state orthophoto on ground and roofs, drawn plants hidden. Main road: 769 street panoramas (Mapillary, 2025-08-31) drawn on a road plane and two side walls at measured distances. Side streets have no photos and stay drawn. Key R switches.
+- Rule: site/real/ and dist-real/ never go to git, Pages or any shared link. The orthophoto needs written permission of the agency.
+- Data: tools/survey/real.mjs, low.mjs, walls.mjs, cars.mjs -> pack.mjs (webp packs in site/real/pk). `node tools/dist.mjs --real`, then `node tools/survey/blob.mjs <session log>`.
+- The private page holds 256 MiB of files per version. Fine packs p30-p87 and p130-p192 are stored as its assets, addressed by real/blob.json; the rest are its files.
+- The car in the pictures is masked by table K in street(); against the drive the 4th picture is i-2, not i+2.
+- Checked: start, ride both ways near the centre, flight, landing, R, side street, public version loads nothing from real/. Ride also seen inside the private page.
+- Known: poles and signs close to the road bend at fence height, near trees double briefly between two photos, some passing cars leave a smear, house walls in flight are drawn.
+- Not checked: real phone, live fps, sounds by ear.

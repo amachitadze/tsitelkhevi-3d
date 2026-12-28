@@ -501,6 +501,138 @@
   ]
  },
  {
+  "group": "ხმები",
+  "name": "Single Cylinder Motorcycle",
+  "author": "richwise, Freesound",
+  "url": "https://freesound.org/people/richwise/sounds/361407/",
+  "license": "CC0 1.0",
+  "changed": "მოიჭრა, გახდა ერთარხიანი MP3, გათანაბრდა ხმის დონე",
+  "files": [
+   "snd/eng1.mp3"
+  ]
+ },
+ {
+  "group": "ხმები",
+  "name": "Single Cylinder Motorcycle",
+  "author": "richwise, Freesound",
+  "url": "https://freesound.org/people/richwise/sounds/361407/",
+  "license": "CC0 1.0",
+  "changed": "მოიჭრა, გახდა ერთარხიანი MP3, გათანაბრდა ხმის დონე",
+  "files": [
+   "snd/eng2.mp3"
+  ]
+ },
+ {
+  "group": "ხმები",
+  "name": "motorcycle dirt bike motocross onboard riding medium speed mono.wav",
+  "author": "kyles, Freesound",
+  "url": "https://freesound.org/people/kyles/sounds/450030/",
+  "license": "CC0 1.0",
+  "changed": "მოიჭრა, გახდა ერთარხიანი MP3, გათანაბრდა ხმის დონე",
+  "files": [
+   "snd/eng3.mp3"
+  ]
+ },
+ {
+  "group": "ხმები",
+  "name": "Motorcycle Start Engine.wav",
+  "author": "spenceomatic, Freesound",
+  "url": "https://freesound.org/people/spenceomatic/sounds/119774/",
+  "license": "CC0 1.0",
+  "changed": "მოიჭრა, გახდა ერთარხიანი MP3, გათანაბრდა ხმის დონე",
+  "files": [
+   "snd/start.mp3"
+  ]
+ },
+ {
+  "group": "ხმები",
+  "name": "Motorcycle engine stop",
+  "author": "dycmaster, Freesound",
+  "url": "https://freesound.org/people/dycmaster/sounds/368210/",
+  "license": "CC BY 3.0 (creativecommons.org/licenses/by/3.0)",
+  "changed": "მოიჭრა, გახდა ერთარხიანი MP3, გათანაბრდა ხმის დონე",
+  "files": [
+   "snd/stop.mp3"
+  ]
+ },
+ {
+  "group": "ხმები",
+  "name": "footsteps-concrete-asphalt.wav",
+  "author": "audioninja001, Freesound",
+  "url": "https://freesound.org/people/audioninja001/sounds/455056/",
+  "license": "CC0 1.0",
+  "changed": "მოიჭრა, გახდა ერთარხიანი MP3, გათანაბრდა ხმის დონე",
+  "files": [
+   "snd/step1.mp3"
+  ]
+ },
+ {
+  "group": "ხმები",
+  "name": "Footsteps_Mountain_Boots_Grass_Mono.wav",
+  "author": "Nox_Sound, Freesound",
+  "url": "https://freesound.org/people/Nox_Sound/sounds/556042/",
+  "license": "CC0 1.0",
+  "changed": "მოიჭრა, გახდა ერთარხიანი MP3, გათანაბრდა ხმის დონე",
+  "files": [
+   "snd/step2.mp3"
+  ]
+ },
+ {
+  "group": "ხმები",
+  "name": "Footsteps_Mountain_Boots_Gravel_Mono.wav",
+  "author": "Nox_Sound, Freesound",
+  "url": "https://freesound.org/people/Nox_Sound/sounds/556002/",
+  "license": "CC0 1.0",
+  "changed": "მოიჭრა, გახდა ერთარხიანი MP3, გათანაბრდა ხმის დონე",
+  "files": [
+   "snd/step3.mp3"
+  ]
+ },
+ {
+  "group": "ხმები",
+  "name": "Paragliding (gopro audio).aiff",
+  "author": "rylandbrooks, Freesound",
+  "url": "https://freesound.org/people/rylandbrooks/sounds/328101/",
+  "license": "CC0 1.0",
+  "changed": "მოიჭრა, გახდა ერთარხიანი MP3, გათანაბრდა ხმის დონე",
+  "files": [
+   "snd/wind.mp3"
+  ]
+ },
+ {
+  "group": "ხმები",
+  "name": "Paraglider Taking Off.aiff",
+  "author": "rylandbrooks, Freesound",
+  "url": "https://freesound.org/people/rylandbrooks/sounds/328102/",
+  "license": "CC0 1.0",
+  "changed": "მოიჭრა, გახდა ერთარხიანი MP3, გათანაბრდა ხმის დონე",
+  "files": [
+   "snd/cloth.mp3"
+  ]
+ },
+ {
+  "group": "ხმები",
+  "name": "vintage moped horn.wav",
+  "author": "extrafonia, Freesound",
+  "url": "https://freesound.org/people/extrafonia/sounds/198612/",
+  "license": "CC BY 4.0 (creativecommons.org/licenses/by/4.0)",
+  "changed": "მოიჭრა, გახდა ერთარხიანი MP3, გათანაბრდა ხმის დონე",
+  "files": [
+   "snd/horn.mp3"
+  ]
+ },
+ {
+  "group": "ხმები",
+  "name": "single car drives by on a wet country road field recording",
+  "author": "Garuda1982, Freesound",
+  "url": "https://freesound.org/people/Garuda1982/sounds/613963/",
+  "license": "CC0 1.0",
+  "changed": "მოიჭრა, გახდა ერთარხიანი MP3, გათანაბრდა ხმის დონე",
+  "files": [
+   "snd/car.mp3"
+  ]
+ },
+ {
   "group": "კოდი და შრიფტი",
   "name": "three.js r188",
   "author": "three.js-ის ავტორები",
@@ -526,7 +658,7 @@
  },
  {
   "group": "საკუთარი",
-  "name": "სახლები, ღობეები, მოტოციკლი, პარაპლანი, ხეების აწყობა, სიმინდი და ვაზი, ძრავისა და ნაბიჯების ხმა, კრამიტისა და ფანჯრის ტექსტურები, საწყისი სურათი",
+  "name": "სახლები, ღობეები, მოტოციკლი, პარაპლანი, ხეების აწყობა, სიმინდი და ვაზი, კრამიტისა და ფანჯრის ტექსტურები, საწყისი სურათი",
   "author": "შექმნილია ამ თამაშისთვის კოდით (Claude)",
   "url": "",
   "license": "თამაშის ნაწილი",

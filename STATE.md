@@ -72,3 +72,7 @@
 - Controls: one menu (places, search, time, photo or drawing, sound, help), three-way mode switch, draggable big map.
 - Checked in a headless browser: all mode changes live, 338 calls and 1.78M triangles on the ride, fine photos keep up at 86 km/h, search, night, phone sizes 390x844 and 844x390.
 - Not checked: real phone, sounds by ear.
+
+## 2026-12-29, v11: real sounds and the family page
+- Sounds: Freesound recordings for the engine (three loops at 13, 18.7 and 24.3 cycles a second, cross-faded by revs in sound.js), start, stop, horn, steps on asphalt, grass and gravel (single steps are found in the recording), wind and cloth of the paraglider, passing cars; animals sound from where they stand. assets.json holds the ids and cuts; workflow assets, mode get. Levels measured in a headless browser: -21 to -30 dB, limiter on the way out. Nobody has judged them by ear yet.
+- Family page /piradi: same game with the photos. The photos are AES-GCM files in the release "piradi"; their random key is the secret PIRADI_KEY, closed in dist/piradi/key.json by the family's code (secret PIRADI_CODE, PBKDF2 1M rounds, at least 10 letters). site/js/lock.js asks for the code once per device. tools/piradi.mjs pack (this computer) and wrap (pages workflow). A new code: change the secret and run the workflow pages. The aerial picture is for the family only: opening it to everyone needs the registry agency's permission.

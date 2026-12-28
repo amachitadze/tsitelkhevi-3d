@@ -5,7 +5,7 @@ on:
       mode:
         description: what to do
         type: choice
-        options: [search, get, photos]
+        options: [search, get, photos, survey]
         default: search
 permissions:
   contents: read

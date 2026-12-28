@@ -9,3 +9,5 @@ node_modules/
 /assets-src/
 site/_job.js
 site/_dev.html
+site/_job*.js
+site/_dev*.html

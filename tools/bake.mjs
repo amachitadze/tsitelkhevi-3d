@@ -75,7 +75,7 @@ cand.sort((a,b)=>b.sc-a.sc);const houses=[];const graves=osm.filter(e=>e.type===
 const nearRoad=(x,z,cls)=>{let B=[1e9];for(const R of roads){if(cls&&!cls.test(R.c))continue;for(let q=1;q<R.P.length;q++){const a=R.P[q-1],b=R.P[q];if(Math.abs(a[0]-x)>140||Math.abs(a[1]-z)>140)continue;const[d,t]=segd(x,z,a,b);if(d-R.w/2<B[0])B=[d-R.w/2,Math.atan2(b[1]-a[1],b[0]-a[0]),a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,R]}}return B};
 let drop={};for(const c of cand){const D=k=>{drop[k]=(drop[k]||0)+1};if(!inW([c.x*1.02,c.z*1.02])){D('edge');continue}if(c.nd>.72){D('green');continue}
  const n=nearRoad(c.x,c.z,/secondary|tertiary|unclass|resid|service|track|foot/);if(n[0]>110){D('far');continue}if(graves.some(g=>pip(g,c.x,c.z))){D('grave');continue}
- let{x,z}=c;const big=c.l>205&&c.sc>3.2,w=r1(big?11+rnd()*3:9+rnd()*2.5),d=r1(big?9.5+rnd()*2:7.5+rnd()*1.8),need=d/2+3.2;
+ let{x,z}=c;const big=c.l>205&&c.sc>3.2,w=r1(big?11+rnd()*3:9+rnd()*2.5),d=r1(big?9.5+rnd()*2:7.5+rnd()*1.8),need=d/2+4.6;
  if(n[0]<need){const a=n[0]+n[4].w/2||1,ux=(x-n[2])/a,uz=(z-n[3])/a;x=n[2]+ux*(need+n[4].w/2);z=n[3]+uz*(need+n[4].w/2)}
  if(nearRoad(x,z)[0]<d/2+1.5){D('road');continue}if(Dw[hk(x,z)]<9){D('water');continue}
  if(houses.some(h=>Math.hypot(h.x-x,h.z-z)<16.5)){D('dup');continue}if(real.some(b=>{const q=cen(b.P);return Math.hypot(q[0]-x,q[1]-z)<20})){D('mapped');continue}
@@ -83,6 +83,20 @@ let drop={};for(const c of cand){const D=k=>{drop[k]=(drop[k]||0)+1};if(!inW([c.
  let a=n[1];const fx=n[2]-x,fz=n[3]-z;if(-Math.sin(a)*fx+Math.cos(a)*fz<0)a+=Math.PI;
  houses.push({x:r1(x),z:r1(z),a:r2(a),w,d,r:c.col,f:n[0]<60?1:0,gx:r1(n[2]),gz:r1(n[3])})}
 log('roof spots',cand.length,'houses',houses.length,'inside outline',houses.filter(h=>pip(outline,h.x,h.z)).length,JSON.stringify(drop),'mapped',real.length);
+// ---------- the unbroken row of houses. The satellite only shows the brightest roofs, so the gaps along lived-in streets are filled:
+// on the main road with the houses seen in the open street photos (longitude, side, type, wall, roof), elsewhere with typical ones (invented).
+// t 0 two storeys + veranda, 1 cottage, 2 plain two storeys, 3 gabled cottage; m 0 red, 1 pink, 2 dark brick, 3 grey block, 4 cream, 5 yellow, 6 white, 7 peach
+const SEEN=[[42.74668,1,2,1,1],[42.74697,1,2,3,2],[42.74705,-1,0,0,1],[42.7483,1,3,0,2],[42.7484,-1,0,5,0],[42.74908,1,3,6,2],[42.75083,-1,2,0,2],[42.752,-1,0,0,1],[42.75245,1,2,0,1],[42.75275,1,0,4,0],[42.75294,1,1,6,1],[42.7532,-1,3,6,1],[42.7538,1,0,2,2],[42.75405,1,0,2,0],[42.7563,1,0,4,1],[42.7566,1,0,4,2],[42.75655,-1,0,6,0],[42.75795,-1,2,0,2],[42.75872,-1,0,0,1],[42.75925,1,2,6,0],[42.7595,-1,0,0,2],[42.7645,-1,3,6,0],[42.76565,-1,2,0,1],[42.7686,1,0,4,1],[42.76885,1,2,0,0],[42.7698,1,2,7,2],[42.77095,-1,2,5,1],[42.77174,-1,0,0,1],[42.77245,-1,3,4,1],[42.77265,1,2,0,1]];
+{const n0=houses.length;const free=(x,z,g)=>!houses.some(h=>Math.abs(h.x-x)<g&&Math.abs(h.z-z)<g&&Math.hypot(h.x-x,h.z-z)<g)&&!real.some(b=>{const q=cen(b.P);const r=Math.max(...b.P.map(p=>Math.hypot(p[0]-q[0],p[1]-q[1])));return Math.hypot(q[0]-x,q[1]-z)<r+9})&&!graves.some(g=>pip(g,x,z)||g.some(p=>Math.hypot(p[0]-x,p[1]-z)<9))&&Dw[hk(x,z)]>8;
+ const open=osm.filter(e=>[209559365,366105498].includes(e.id)).map(e=>e.geometry.map(g=>ll(g.lon,g.lat)));
+ const orig=houses.slice(),lived=(x,z)=>pip(outline,x,z)?orig.some(h=>Math.abs(h.x-x)<150&&Math.abs(h.z-z)<150):orig.filter(h=>Math.abs(h.x-x)<75&&Math.abs(h.z-z)<75).length>1;
+ const put=(R,q,sd,back,o)=>{const p=R.P[q],a=R.P[Math.max(0,q-1)],b=R.P[Math.min(R.P.length-1,q+1)],L=Math.hypot(b[0]-a[0],b[1]-a[1])||1,A=Math.atan2(b[1]-a[1],b[0]-a[0]),ux=-(b[1]-a[1])/L*sd,uz=(b[0]-a[0])/L*sd,w=r1(9+rnd()*3.2),d=r1(8+rnd()*2);
+  for(const e of[0,4,9]){const D=R.w/2+back+d/2+e,x=p[0]+ux*D,z=p[1]+uz*D;if(!inW([x*1.02,z*1.02])||open.some(g=>pip(g,x,z))||!free(x,z,o?13.5:15.5))continue;if(nearRoad(x,z)[0]<d/2+4.4)continue;const y=H[hk(x,z)];let f=0;for(const[i,j]of[[-7,0],[7,0],[0,7],[0,-7]])f=Math.max(f,Math.abs(H[hk(x+i,z+j)]-y));if(f>2.6)continue;
+   let an=A;if(-Math.sin(an)*-ux+Math.cos(an)*-uz<0)an+=Math.PI;const c=rnd();houses.push({x:r1(x),z:r1(z),a:r2(an+(rnd()-.5)*.08),w,d,r:c<.38?1:c<.72?0:2,f:1,gx:r1(p[0]),gz:r1(p[1]),...o});return 1}return 0};
+ const main=roads.filter(R=>R.c==='secondary');for(const[lon,sd0,t,m,r]of SEEN){const X=ll(lon,42.09)[0];let B=null,bd=9;for(const R of main)R.P.forEach((p,q)=>{const e=Math.abs(p[0]-X);if(e<bd){bd=e;B=[R,q]}});if(!B)continue;const[R,q]=B,p=R.P[q],a=R.P[Math.max(0,q-1)],b=R.P[Math.min(R.P.length-1,q+1)],sd=b[0]>a[0]?sd0:-sd0;const near=houses.filter(h=>h.m===undefined&&Math.hypot(h.x-p[0],h.z-p[1])<34&&Math.abs(h.x-p[0])<17&&(h.z-p[1])*sd0>0).sort((u,v)=>Math.abs(u.x-p[0])-Math.abs(v.x-p[0]))[0];if(near){Object.assign(near,{t,m,r,f:1});continue}for(const k of[0,1,-1,2,-2,3,-3])if(R.P[q+k]&&put(R,q+k,sd,10+rnd()*5,{t,m,r}))break}
+ const seen=houses.filter(h=>h.m!==undefined).length;
+ for(const R of roads){if(!/secondary|tertiary|unclass|resid/.test(R.c))continue;const mr=R.c==='secondary';for(const sd of[-1,1]){let s=6+rnd()*8,acc=0;for(let q=1;q<R.P.length;q++){acc+=Math.hypot(R.P[q][0]-R.P[q-1][0],R.P[q][1]-R.P[q-1][1]);if(acc<s||R.P[q][3])continue;const p=R.P[q];if(!lived(p[0],p[1])){s=acc+12;continue}s=acc+(put(R,q,sd,(mr?9:6)+rnd()*(mr?9:6),{})?(mr?17+rnd()*7:pip(outline,p[0],p[1])?21+rnd()*8:29+rnd()*14):4)}}}
+ log('street photos',seen,'filled',houses.length-n0,'all houses',houses.length)}
 // level pads
 const pad=(x,z,R,y)=>{for(let j=Math.ceil((z-R-4-z0)/s);j<=(z+R+4-z0)/s;j++)for(let i=Math.ceil((x-R-4-x0)/s);i<=(x+R+4-x0)/s;i++){const d=Math.hypot(x0+i*s-x,z0+j*s-z),k=j*nx+i;if(d<R+4&&Dr[k]>.8)H[k]=y+(H[k]-y)*sm(R,R+4,d)}};
 for(const h of houses){h.y=r2(H[hk(h.x,h.z)]);pad(h.x,h.z,Math.hypot(h.w,h.d)/2+.6,h.y)}

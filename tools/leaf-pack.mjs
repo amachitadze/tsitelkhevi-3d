@@ -1,0 +1,4 @@
+// eight leafy pieces -> data/out/leaves.png (4 x 2 cells, colour under the holes filled, brightness levelled)
+import fs from'fs';import{PNG}from'pngjs';const F=process.argv.slice(2),N=512,W=N*4,o=new PNG({width:W,height:N*2});
+F.forEach((f,c)=>{const p=PNG.sync.read(fs.readFileSync(f)),d=p.data;let m=[0,0,0],n=0,x0=N,x1=0,y0=N,y1=0;for(let i=0;i<d.length;i+=4)if(d[i+3]>200&&d[i+1]>d[i]*.98){for(let k=0;k<3;k++)m[k]+=d[i+k];n++}m=m.map(v=>v/n);const g=[104,122,74],kk=g.map((v,k)=>v/(m[k]*.75+(m[0]+m[1]+m[2])/3*.25));
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=(y*N+x)*4,q=((((c>>2)*N+y)*W)+(c%4)*N+x)*4,a=d[i+3],e=x<4||y<4||x>N-5||y>N-5?0:a;for(let k=0;k<3;k++)o.data[q+k]=a>20?Math.min(255,d[i+k]*kk[k]):g[k]*.8;o.data[q+3]=e}});fs.writeFileSync('data/out/leaves.png',PNG.sync.write(o));

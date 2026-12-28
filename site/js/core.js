@@ -41,7 +41,7 @@ export function surface(x,z){const g=height(x,z),r=road(x,z);return r&&r.d<1.6?M
 export const inPoly=(P,x,z)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++)if((P[i][1]>z)!=(P[j][1]>z)&&x<(P[j][0]-P[i][0])*(z-P[i][1])/(P[j][1]-P[i][1])+P[i][0])c=!c;return c};
 export const centre=P=>[P.reduce((a,p)=>a+p[0],0)/P.length,P.reduce((a,p)=>a+p[1],0)/P.length];
 // ---- layers of the shared texture array
-export const L={plaster:0,block:1,stone:2,metal:3,wood:4,tile:5,window:6,gate:7,asphalt:8,gravel:9,grass:10,forest:11,soil:12,plain:13,mesh:14,bark:15,sign:16,leaf:17,door:18};
+export const L={plaster:0,block:1,stone:2,metal:3,wood:4,tile:5,window:6,gate:7,asphalt:8,gravel:9,grass:10,forest:11,soil:12,plain:13,mesh:14,bark:15,sign:16,leaf:17,door:18,brick:19};
 // ---- geometry builder: one merged buffer per tile
 const col=new THREE.Color();
 export const rgb=(h,k=1)=>{col.setHex(h);return[col.r*k,col.g*k,col.b*k]};
@@ -61,7 +61,7 @@ export class Builder{
  tube(a,b,r,co,l=13,n=5,r2=r){const d=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],m=Math.hypot(...d)||1,k=d.map(v=>v/m),u=Math.abs(k[1])>.9?[1,0,0]:[0,1,0];let s=[k[1]*u[2]-k[2]*u[1],k[2]*u[0]-k[0]*u[2],k[0]*u[1]-k[1]*u[0]];const sm=Math.hypot(...s);s=s.map(v=>v/sm);const t=[k[1]*s[2]-k[2]*s[1],k[2]*s[0]-k[0]*s[2],k[0]*s[1]-k[1]*s[0]];const o=this.w(0,0,0);
   for(let i=0;i<=n;i++){const A=i/n*Math.PI*2,c=Math.cos(A),e=Math.sin(A),q=[0,1,2].map(j=>s[j]*c+t[j]*e),nw=this.w(...q).map((v,j)=>v-o[j]);const P=(p,R)=>this.w(p[0]+q[0]*R,p[1]+q[1]*R,p[2]+q[2]*R);const x=this.v(P(a,r),nw,i/n,0,co,l);this.v(P(b,r2),nw,i/n,m*.5,co,l);if(i<n)this.i.push(x,x+3,x+1,x,x+2,x+3)}return this}
  // wall from a to b (local xz) with recessed openings [{x,y,w,h,k}]; outside is on the right when walking a->b reversed
- wall(ax,az,bx,bz,y0,y1,ops,co,l,s=.4){const len=Math.hypot(bx-ax,bz-az),ux=(bx-ax)/len,uz=(bz-az)/len,nx=-uz,nz=ux,P=(t,y,o=0)=>[ax+ux*t+nx*-o,y,az+uz*t+nz*-o];
+ wall(ax,az,bx,bz,y0,y1,ops,co,l,s=.4){if(l===19)s=.85;const len=Math.hypot(bx-ax,bz-az),ux=(bx-ax)/len,uz=(bz-az)/len,nx=-uz,nz=ux,P=(t,y,o=0)=>[ax+ux*t+nx*-o,y,az+uz*t+nz*-o];
   const Q=(t0,t1,a,b)=>{if(t1-t0>.01&&b-a>.01)this.quad(P(t0,a),P(t1,a),P(t1,b),P(t0,b),co,l,[t0*s,a*s,t1*s,a*s,t1*s,b*s,t0*s,b*s])};
   const TR=this.trim||[.8,.78,.72],tq=(a0,a1,b0,b1)=>this.quad(P(a0,b0,-.045),P(a1,b0,-.045),P(a1,b1,-.045),P(a0,b1,-.045),TR,13).quad(P(a0,b0,0),P(a1,b0,0),P(a1,b0,-.045),P(a0,b0,-.045),TR,13).quad(P(a0,b0,-.045),P(a0,b1,-.045),P(a0,b1,0),P(a0,b0,0),TR,13).quad(P(a1,b0,0),P(a1,b1,0),P(a1,b1,-.045),P(a1,b0,-.045),TR,13);
   let t=0;for(const o of ops.sort((p,q)=>p.x-q.x)){const e=o.x+o.w,D=.16,R=co.map(v=>v*.8);Q(t,o.x,y0,y1);Q(o.x,e,y0,o.y);Q(o.x,e,o.y+o.h,y1);t=e;
@@ -79,8 +79,12 @@ export class Builder{
  uvR(w,r,s){const k=.35;return[0,0,w*k,0,(w-r)*k,s*k*1.15,r*k,s*k*1.15]}
  tri(a,b,c,co,l){const w=Math.hypot(b[0]-a[0],b[2]-a[2])*.35;return this.quad(a,b,c,c,co,l,[0,0,w,0,w/2,w/1.8,w/2,w/1.8])}
  prism(P,y0,y1,co,l,roof,rl){const n=P.length;let A=0;for(let i=0;i<n;i++){const p=P[i],q=P[(i+1)%n];A+=p[0]*q[1]-q[0]*p[1]}const O=A>0?P:[...P].reverse();return O}
- geo(){if(!this.i.length)return null;const g=new THREE.BufferGeometry(),n=this.l.length;const N=new Int8Array(n*4),C=new Uint8Array(n*4);for(let i=0;i<n;i++){for(let j=0;j<3;j++){N[i*4+j]=this.n[i*3+j]*127;C[i*4+j]=clamp(Math.sqrt(this.c[i*3+j])*255,0,255)}C[i*4+3]=255}
-  g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(this.p),3));g.setAttribute('normal',new THREE.BufferAttribute(N,4,true));g.setAttribute('uv',new THREE.BufferAttribute(new Float32Array(this.u),2));g.setAttribute('tint',new THREE.BufferAttribute(C,4,true));g.setAttribute('layer',new THREE.BufferAttribute(new Float32Array(this.l),1));g.setIndex(n>65535?new THREE.BufferAttribute(new Uint32Array(this.i),1):new THREE.BufferAttribute(new Uint16Array(this.i),1));g.computeBoundingSphere();return g}
+ // yields between small pieces of work so a big tile can be finished over several frames
+ *make(){if(!this.i.length)return null;const g=new THREE.BufferGeometry(),n=this.l.length,K=12e3,N=new Int8Array(n*4),C=new Uint8Array(n*4),L=new Float32Array(n);let r=0;for(let i=0;i<n;i++){for(let j=0;j<3;j++){N[i*4+j]=this.n[i*3+j]*127;C[i*4+j]=clamp(Math.sqrt(this.c[i*3+j])*255,0,255)}C[i*4+3]=255;L[i]=this.l[i];if(i%K===K-1)yield}
+  const cp=function*(T,a){const o=new T(a.length);for(let k=0;k<a.length;k++){o[k]=a[k];if(k%6e4===59999)yield}return o};const P=yield*cp(Float32Array,this.p);yield;const U=yield*cp(Float32Array,this.u);yield;const I=yield*cp(n>65535?Uint32Array:Uint16Array,this.i);yield;
+  const lo=[1e9,1e9,1e9],hi=[-1e9,-1e9,-1e9];for(let k=0;k<P.length;k+=3)for(let q=0;q<3;q++){const v=P[k+q];if(v<lo[q])lo[q]=v;if(v>hi[q])hi[q]=v}for(let q=0;q<3;q++)r+=(hi[q]-lo[q])**2/4;
+  g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setAttribute('normal',new THREE.BufferAttribute(N,4,true));g.setAttribute('uv',new THREE.BufferAttribute(U,2));g.setAttribute('tint',new THREE.BufferAttribute(C,4,true));g.setAttribute('layer',new THREE.BufferAttribute(L,1));g.setIndex(new THREE.BufferAttribute(I,1));g.boundingSphere=new THREE.Sphere(new THREE.Vector3(...lo.map((v,q)=>(v+hi[q])/2)),Math.sqrt(r));return g}
+ geo(){const m=this.make();for(;;){const r=m.next();if(r.done)return r.value}}
 }
 // ---- time-sliced jobs so a tile never stalls a frame
 const Q=[];export const job=(pri,fn)=>{Q.push({pri,fn})};export const jobs=()=>Q.length;

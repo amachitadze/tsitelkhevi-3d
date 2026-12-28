@@ -26,3 +26,12 @@
 - Mapillary: 201 + 110 photos (bumbeishvili, 2025), main road only, looked at by eye; no pixels in the repo or game. Notes became SEG in street.js, landmarks/roadside.js, gardens in main.js, brick houses in buildings.js.
 - Rides: max 423 calls, 2.20M tris (limit 2.2M: no headroom), tile job 5.2 ms, 0 jumps. 3 houses at the south edge still slightly buried.
 - Not checked: how the sounds are heard (levels only), real phone, live fps, signed-out opening, pages workflow. Side streets have no photos.
+
+## 2026-12-28, v6 (user rejected v5: empty streets, old cars, bad animals)
+- Houses: tools/bake.mjs fills every lived-in street (1266 roof spots + ~2870 filled). 30 on the main road follow the street photos (table SEEN: type, wall, roof); the rest are invented.
+- Models: tools/blender/{cars,life,leaves,webp}.py run in Blender 4.5 headless -> data/out, then tools/life-pack.mjs and tools/leaf-pack.mjs. People/animals are vertex animation textures (life.js); cow and dog walks are made by leg IK, people walk with Nathan's recorded walk. Cars are seated on their four tyres (Life.seat).
+- Trees: crowns from pictures of scanned Poly Haven plants (tex/leaves.webp). New textures: brick, box-profile sheet, asphalt_01.
+- Side roads dive under bigger ones at junctions (dip in ground.js). Tile geometry is finished in slices (Builder.make).
+- New start page, toolbar, drawn map, gloves. Own code; the Dedoplistskaro site has no licence, so nothing was copied.
+- Rides: max 426 calls, 2.09M tris, tile job 5.2-6.5 ms (goal 6), 0 stuck. Tyre gap 1-25 cm, never below ground. Longest gap in the main road's row: 59 m.
+- Not checked: real phone, live fps, sounds by ear, signed-out opening. Models carry real car brands.

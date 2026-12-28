@@ -1,0 +1,46 @@
+[
+ {
+  "group": "ხეები",
+  "name": "Tree Small 02 (tree_small_02)",
+  "author": "Rico Cilliers, Poly Haven",
+  "url": "https://polyhaven.com/a/tree_small_02",
+  "license": "CC0 1.0",
+  "changed": "Blender-ში გადაიღო ტოტების სურათები, ხეები მათგან აეწყო",
+  "files": [
+   "tex/leaves.webp"
+  ]
+ },
+ {
+  "group": "ხეები",
+  "name": "Island Tree 01 (island_tree_01)",
+  "author": "Rob Tuytel, Rico Cilliers, Poly Haven",
+  "url": "https://polyhaven.com/a/island_tree_01",
+  "license": "CC0 1.0",
+  "changed": "Blender-ში გადაიღო ტოტების სურათები, ხეები მათგან აეწყო",
+  "files": [
+   "tex/leaves.webp"
+  ]
+ },
+ {
+  "group": "ხეები",
+  "name": "Island Tree 02 (island_tree_02)",
+  "author": "Rob Tuytel, Rico Cilliers, Poly Haven",
+  "url": "https://polyhaven.com/a/island_tree_02",
+  "license": "CC0 1.0",
+  "changed": "Blender-ში გადაიღო ტოტების სურათები, ხეები მათგან აეწყო",
+  "files": [
+   "tex/leaves.webp"
+  ]
+ },
+ {
+  "group": "ხეები",
+  "name": "Searsia Lucida (searsia_lucida)",
+  "author": "James Ray Cock, Jenelle van Heerden, Poly Haven",
+  "url": "https://polyhaven.com/a/searsia_lucida",
+  "license": "CC0 1.0",
+  "changed": "Blender-ში გადაიღო ტოტების სურათები, ხეები მათგან აეწყო",
+  "files": [
+   "tex/leaves.webp"
+  ]
+ }
+]

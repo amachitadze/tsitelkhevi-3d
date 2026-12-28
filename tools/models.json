@@ -1,0 +1,158 @@
+[
+ {
+  "group": "მანქანები",
+  "name": "Generic passenger car pack",
+  "author": "Comrade1280, Sketchfab",
+  "url": "https://sketchfab.com/3d-models/generic-passenger-car-pack-20f9af9b8a404d5cb022ac6fe87f21f5",
+  "license": "CC BY 4.0 (creativecommons.org/licenses/by/4.0)",
+  "changed": "შემცირდა სამკუთხედები და ტექსტურა, მოშორდა სალონი, საღებავს ფერი ეცვლება",
+  "files": [
+   "data/models.json",
+   "tex/cars.jpg"
+  ]
+ },
+ {
+  "group": "მანქანები",
+  "name": "Toyota Prius 2012",
+  "author": "Doz3, Sketchfab",
+  "url": "https://sketchfab.com/3d-models/toyota-prius-2012-04eaf6b288cc466785365b7d985e3b29",
+  "license": "CC BY 4.0 (creativecommons.org/licenses/by/4.0)",
+  "changed": "შემცირდა სამკუთხედები და ტექსტურა, მოშორდა სალონი, საღებავს ფერი ეცვლება",
+  "files": [
+   "data/models.json",
+   "tex/cars.jpg"
+  ]
+ },
+ {
+  "group": "მანქანები",
+  "name": "Mercedes Benz Sprinter 2006",
+  "author": "Max, Sketchfab",
+  "url": "https://sketchfab.com/3d-models/mercedes-benz-sprinter-2006-f69de1315bb049c8946d57f6006acd73",
+  "license": "CC BY 4.0 (creativecommons.org/licenses/by/4.0)",
+  "changed": "შემცირდა სამკუთხედები და ტექსტურა, მოშორდა სალონი, საღებავს ფერი ეცვლება",
+  "files": [
+   "data/models.json",
+   "tex/cars.jpg"
+  ]
+ },
+ {
+  "group": "მანქანები",
+  "name": "Lowpoly Generic SUV",
+  "author": "mk2design, Sketchfab",
+  "url": "https://sketchfab.com/3d-models/lowpoly-generic-suv-edc994ad28ed438cb365c0e0389ac177",
+  "license": "CC BY 4.0 (creativecommons.org/licenses/by/4.0)",
+  "changed": "შემცირდა სამკუთხედები და ტექსტურა, მოშორდა სალონი, საღებავს ფერი ეცვლება",
+  "files": [
+   "data/models.json",
+   "tex/cars.jpg"
+  ]
+ },
+ {
+  "group": "ცხოველები",
+  "name": "Cow Idle",
+  "author": "kenchoo, Sketchfab",
+  "url": "https://sketchfab.com/3d-models/cow-idle-16493ce34a4f41a6ba7b7d31032317c1",
+  "license": "CC BY 4.0 (creativecommons.org/licenses/by/4.0)",
+  "changed": "შემცირდა სამკუთხედები და ტექსტურა, შეიცვალა ფერი, მოძრაობა კადრებად ჩაიწერა",
+  "files": [
+   "data/models.json",
+   "tex/life.jpg"
+  ]
+ },
+ {
+  "group": "ცხოველები",
+  "name": "Piglet",
+  "author": "grs, Sketchfab",
+  "url": "https://sketchfab.com/3d-models/piglet-8343f141936f4c799ed980a3c7c3ae27",
+  "license": "CC BY 4.0 (creativecommons.org/licenses/by/4.0)",
+  "changed": "შემცირდა სამკუთხედები და ტექსტურა, შეიცვალა ფერი, მოძრაობა კადრებად ჩაიწერა",
+  "files": [
+   "data/models.json",
+   "tex/life.jpg"
+  ]
+ },
+ {
+  "group": "ცხოველები",
+  "name": "Labrador Dog",
+  "author": "kenchoo, Sketchfab",
+  "url": "https://sketchfab.com/3d-models/labrador-dog-1f56cfbab07e4fe49b5d9e521c82073a",
+  "license": "CC BY 4.0 (creativecommons.org/licenses/by/4.0)",
+  "changed": "შემცირდა სამკუთხედები და ტექსტურა, შეიცვალა ფერი, მოძრაობა კადრებად ჩაიწერა",
+  "files": [
+   "data/models.json",
+   "tex/life.jpg"
+  ]
+ },
+ {
+  "group": "ცხოველები",
+  "name": "Handpainted rooster and hen",
+  "author": "Enkarra, Sketchfab",
+  "url": "https://sketchfab.com/3d-models/handpainted-rooster-and-hen-34b79d3f8adb43c583d08babf3ef6dc0",
+  "license": "CC BY 4.0 (creativecommons.org/licenses/by/4.0)",
+  "changed": "შემცირდა სამკუთხედები და ტექსტურა, შეიცვალა ფერი, მოძრაობა კადრებად ჩაიწერა",
+  "files": [
+   "data/models.json",
+   "tex/life.jpg"
+  ]
+ },
+ {
+  "group": "ადამიანები",
+  "name": "Nathan Animated 003 - Walking 3D Man",
+  "author": "Renderpeople, Sketchfab",
+  "url": "https://sketchfab.com/3d-models/nathan-animated-003-walking-3d-man-143a2b1ea5eb4385ae90a73657aca3bc",
+  "license": "CC BY 4.0 (creativecommons.org/licenses/by/4.0)",
+  "changed": "შემცირდა სამკუთხედები და ტექსტურა, სიარული Nathan-ის ჩანაწერიდან გადავიდა",
+  "files": [
+   "data/models.json",
+   "tex/life.jpg"
+  ]
+ },
+ {
+  "group": "ადამიანები",
+  "name": "Sophia Animated 003 - Animated 3D Woman",
+  "author": "Renderpeople, Sketchfab",
+  "url": "https://sketchfab.com/3d-models/sophia-animated-003-animated-3d-woman-dc448c3be0e74f96a55fb475a13433cf",
+  "license": "CC BY 4.0 (creativecommons.org/licenses/by/4.0)",
+  "changed": "შემცირდა სამკუთხედები და ტექსტურა, სიარული Nathan-ის ჩანაწერიდან გადავიდა",
+  "files": [
+   "data/models.json",
+   "tex/life.jpg"
+  ]
+ },
+ {
+  "group": "ადამიანები",
+  "name": "Eric Rigged 001 - Rigged 3D Business Man",
+  "author": "Renderpeople, Sketchfab",
+  "url": "https://sketchfab.com/3d-models/eric-rigged-001-rigged-3d-business-man-a46bc9f67aaa415bb4f3241eef900e7f",
+  "license": "CC BY 4.0 (creativecommons.org/licenses/by/4.0)",
+  "changed": "შემცირდა სამკუთხედები და ტექსტურა, სიარული Nathan-ის ჩანაწერიდან გადავიდა",
+  "files": [
+   "data/models.json",
+   "tex/life.jpg"
+  ]
+ },
+ {
+  "group": "ადამიანები",
+  "name": "Carla Rigged 001 - Rigged 3D Business Women",
+  "author": "Renderpeople, Sketchfab",
+  "url": "https://sketchfab.com/3d-models/carla-rigged-001-rigged-3d-business-women-acf520f450d14dd799f98a6fede3edf5",
+  "license": "CC BY 4.0 (creativecommons.org/licenses/by/4.0)",
+  "changed": "შემცირდა სამკუთხედები და ტექსტურა, სიარული Nathan-ის ჩანაწერიდან გადავიდა",
+  "files": [
+   "data/models.json",
+   "tex/life.jpg"
+  ]
+ },
+ {
+  "group": "ადამიანები",
+  "name": "Claudia Rigged 002 - 3D Rigged Business Women",
+  "author": "Renderpeople, Sketchfab",
+  "url": "https://sketchfab.com/3d-models/claudia-rigged-002-3d-rigged-business-women-c659bd0accab47c6bbe390cf822a2b92",
+  "license": "CC BY 4.0 (creativecommons.org/licenses/by/4.0)",
+  "changed": "შემცირდა სამკუთხედები და ტექსტურა, სიარული Nathan-ის ჩანაწერიდან გადავიდა",
+  "files": [
+   "data/models.json",
+   "tex/life.jpg"
+  ]
+ }
+]

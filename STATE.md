@@ -63,3 +63,4 @@
 - Checked: start, ride both ways near the centre, flight, landing, R, side street, public version loads nothing from real/. Ride also seen inside the private page.
 - Known: poles and signs close to the road bend at fence height, near trees double briefly between two photos, some passing cars leave a smear, house walls in flight are drawn.
 - Not checked: real phone, live fps, sounds by ear.
+- One failed download used to stop the game (seen once in the private page, exact file unknown); main.js now tries each up to five times and shows the reason. Tested with 46 files failing once.

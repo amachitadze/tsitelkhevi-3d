@@ -2,6 +2,9 @@ import{THREE,D,U,loadData,height,surface,ll,Builder,job,jobs,work,X0,Z0,clamp,ha
 import'./sky.js';import{M,loadMaterials}from'./materials.js';import{Sky}from'./sky.js';import{Terrain,surroundings,roadsIn,bridgesIn,water}from'./ground.js';import{house,polyBuilding,farHouses}from'./buildings.js';import{prepare,fence,pole}from'./street.js';import{Plants,leafTex}from'./plants.js';import{Life,loadModels}from'./life.js';import{Bike}from'./bike.js';import{Sound}from'./sound.js';import{UI}from'./ui.js';import places from'./landmarks/index.js';
 const $=i=>document.getElementById(i),G=window.G={canvas:$('c')};
 const fail=m=>{$('load').classList.add('bad');$('msg').textContent=m};
+// one lost file must not stop the whole game: every download is tried up to five times
+const again=async f=>{for(let k=0;;k++)try{return await f()}catch(e){if(k>3)throw e;await new Promise(r=>setTimeout(r,500*2**k))}};
+{const get=window.fetch.bind(window);window.fetch=(u,o)=>again(async()=>{const r=await get(u,o);if(!r.ok&&r.status!==404)throw Error(u+' '+r.status);return r});const P=THREE.TextureLoader.prototype,one=P.loadAsync;P.loadAsync=function(u,p){return again(()=>one.call(this,u,p).catch(e=>{throw e instanceof Error?e:Error(u)}))}}
 async function boot(){
  let r;try{const o={alpha:false,antialias:true,powerPreference:'high-performance'};r=new THREE.WebGLRenderer({canvas:G.canvas,context:G.canvas.getContext('webgl2',o),...o})}catch(e){return fail('ბრაუზერმა 3D ვერ ჩართო. სცადე სხვა ბრაუზერი ან ჩართე აპარატული აჩქარება.')}
  G.r=r;const phone=matchMedia('(pointer:coarse)').matches;G.phone=phone;G.pr=Math.min(devicePixelRatio,phone?1.4:1.6);r.setPixelRatio(G.pr);r.toneMapping=THREE.ACESFilmicToneMapping;r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFShadowMap;r.autoClear=false;r.info.autoReset=false;r.shadowMap.autoUpdate=false;
@@ -40,4 +43,4 @@ function loop(t){requestAnimationFrame(loop);if(G.hold)return;const raw=(t-last)
 G.shot=(lon,lat,hd,o={})=>{const b=G.bike;b.fly=!!o.up;document.body.classList.toggle('fly',b.fly);const[x,z]=o.xz?[lon,lat]:ll(lon,lat);if(o.up||o.raw)b.place(x,z,0);else G.ui.jump(x,z);b.h=hd*Math.PI/180;if(o.up){b.p.y+=o.up;b.look=[0,o.tilt??-.3]}if(o.h!==undefined)G.ui.time(o.h);tilesStep();const t=performance.now();while(jobs()&&performance.now()-t<2e4){work(200);tilesStep()}G.pl.lx=1e9;tc=9;step(.001);tilesStep();draw(1);const i=G.r.info;return{calls:i.render.calls,tris:i.render.triangles,jobs:jobs(),y:+b.p.y.toFixed(1)}};
 G.slice=.8;G.work=work;G.step=step;G.draw=draw;G.D=D;G.road=road;G.height=height;
 addEventListener('error',e=>console.error('ERR',e.message));
-boot().catch(e=>{console.error(e);fail('ჩატვირთვა ვერ დასრულდა. შეამოწმე ინტერნეტი და განაახლე გვერდი.')});
+boot().catch(e=>{console.error(e);fail('ჩატვირთვა ვერ დასრულდა. შეამოწმე ინტერნეტი და განაახლე გვერდი. ('+String(e?.message||e).slice(0,90)+')')});

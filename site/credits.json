@@ -41,7 +41,7 @@
   "author": "შეიცავს Copernicus Sentinel-ის შეცვლილ მონაცემებს, 2025; ESA; COG: Element 84",
   "url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
   "license": "Copernicus-ის თავისუფალი ლიცენზია",
-  "changed": "შეიცვალა ფერი, მოიძებნა სახურავები, ტყე და ნახნავი",
+  "changed": "შეიცვალა ფერი, მოიძებნა ტყე და ნახნავი",
   "files": [
    "data/ground.jpg",
    "data/splat.png",
@@ -410,6 +410,17 @@
   "files": [
    "data/world.json",
    "js/photohouses.js"
+  ]
+ },
+ {
+  "group": "აეროფოტო (გაზომვისთვის)",
+  "name": "საქართველოს ორთოფოტო, ORTHO_GEORGIA_4",
+  "author": "საჯარო რეესტრის ეროვნული სააგენტო",
+  "url": "https://maps.gov.ge",
+  "license": "ხელახალი გამოყენების პირობა სააგენტოს ცალსახად არ აქვს მითითებული",
+  "changed": "გამოვიყენეთ მხოლოდ სანახავად: მოინიშნა სახურავების ადგილი, ზომა და საშუალო ფერი და მთავარი გზის შუახაზი; თვითონ სურათი თამაშში არ არის",
+  "files": [
+   "data/world.json"
   ]
  },
  {

@@ -1,4 +1,4 @@
-// Imeretian houses: two-storey "oda" with a street balcony, plinth cottages, plain plaster houses. Footprint position and roof colour come from the satellite picture.
+// Imeretian houses: two-storey "oda" with a street balcony, plinth cottages, plain plaster houses. Place, size and roof colour come from the state orthophoto (roofs traced by eye).
 import{D,L,Builder,rgb,hash,height,road,centre,lerp,clamp,THREE,U}from'./core.js';
 import{photoHouse,photoCol,photoRoof,eaves}from'./photohouses.js';
 const PL=[0xe8dcc2,0xd9c7a0,0xe5e2d8,0xc9d3c4,0xd8b99a,0xbfcad0,0xe9d9a8,0xcfc4b4],WD=[0x6d4a2f,0x3f6b58,0x557d8e,0x8a6a45,0xe6e2d4];

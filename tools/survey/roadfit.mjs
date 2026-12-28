@@ -1,0 +1,11 @@
+// centre of the asphalt of the main road, from the aerial photo -> tools/survey/road.json [x,z,offset to the left normal]
+import fs from'fs';const W=JSON.parse(fs.readFileSync('site/data/world.json')),I=fs.readFileSync('data/orto/game.rgb'),px=(x,z)=>{const i=Math.floor((x+3000)*2),j=Math.floor((z+2400)*2);if(i<0||j<0||i>=12000||j>=9600)return null;const k=(j*12000+i)*3;return[I[k],I[k+1],I[k+2]]};
+const out=[];for(const r of W.roads){if(r.c!=='secondary')continue;const P=[];for(let i=0;i<r.P.length;i+=4)P.push([r.P[i],r.P[i+1]]);let L=0;const Q=[];for(let i=1;i<P.length;i++){const[a,b]=[P[i-1],P[i]],m=Math.hypot(b[0]-a[0],b[1]-a[1]);for(let t=0;t<m;t+=2)Q.push([a[0]+(b[0]-a[0])*t/m,a[1]+(b[1]-a[1])*t/m,(b[0]-a[0])/m,(b[1]-a[1])/m])}
+// 16 m slices: median colour per lateral position
+for(let i=0;i<Q.length;i+=8){const S=Q.slice(Math.max(0,i-5),i+6),prof=[];for(let o=-14;o<=14;o+=.5){const c=[];for(const q of S){const p=px(q[0]-q[3]*o,q[1]+q[2]*o);if(p)c.push(p)}if(c.length<4){prof.push(9);continue}const md=k=>c.map(p=>p[k]).sort((a,b)=>a-b)[c.length>>1],R=md(0),G=md(1),B=md(2),m=(R+G+B)/3;
+ // asphalt here: bluish grey, even, middle brightness
+prof.push(Math.min(3,(Math.abs(R-135)*.8+Math.abs(R-G+2)*2.2+Math.abs(B-G-5)*1.4)/22))}
+let B=[9];for(const w of[7,8,9])for(let c=-7;c<=7;c+=.25){const at=o=>prof[Math.round((o+14)*2)]??9;let a=0,n=0;for(let o=c-w/2+.4;o<=c+w/2-.4;o+=.5){a+=at(o);n++}let e=0;for(const o of[c-w/2-1,c-w/2-1.6,c+w/2+1,c+w/2+1.6])e+=Math.min(1.5,at(o))/4;const s=a/n-.55*e+.02*Math.abs(c);if(s<B[0])B=[s,c,w]}out.push([Q[i][0],Q[i][1],B[1],B[2],B[0],Q[i][2],Q[i][3]])}}
+const sm=out.map(o=>{const n=out.filter(p=>Math.hypot(p[0]-o[0],p[1]-o[1])<45&&p[4]<.35&&p[5]*o[5]+p[6]*o[6]>.7).map(p=>p[2]).sort((a,b)=>a-b);return n.length>2?[+o[0].toFixed(1),+o[1].toFixed(1),+(n.slice(n.length*.25|0,Math.ceil(n.length*.75)).reduce((a,b)=>a+b)/(Math.ceil(n.length*.75)-(n.length*.25|0))).toFixed(2),o[5],o[6]]:null}).filter(Boolean);
+const v=sm.map(s=>s[2]).sort((a,b)=>a-b);console.log('slices',out.length,'used',sm.length,'offset p10/50/90',v[v.length*.1|0],v[v.length>>1],v[v.length*.9|0],'min',v[0],'max',v.at(-1));fs.writeFileSync('tools/survey/road.json',JSON.stringify(sm));
+console.log(sm.filter((_,i)=>i%25===0).map(s=>s.slice(0,3).map(Math.round).join(',')).join(' | '));

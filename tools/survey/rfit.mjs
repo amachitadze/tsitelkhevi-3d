@@ -1,0 +1,17 @@
+// snap marked roofs to the photo -> tools/survey/roofs.json. node rfit.mjs part parts
+import fs from'fs';const I=fs.openSync('data/orto/game.rgb'),cl=(v,a,b)=>v<a?a:v>b?b:v,[part,parts]=process.argv.slice(2).map(Number);
+const M=[];let S;for(const l of fs.readFileSync('tools/survey/roofs.txt','utf8').split('\n')){if(l[0]==='#'||!l.trim())continue;if(l[0]==='S'){S=l.split(' ').slice(1).map(Number);S[2]=S[2]||.4;continue}for(const t of l.trim().split(/\s+/)){const m=t.match(/^(\d+),(\d+),(\d+)(?:x(\d+))?([sgk]?)$/);if(!m){console.log('BAD',t);continue}M.push({x:S[0]+(m[1]-750)*S[2],z:S[1]+(m[2]-510)*S[2],w:m[3]*S[2],d:(m[4]||m[3])*S[2],sq:!m[4],k:m[5]})}}
+const out=[];M.forEach((m,q)=>{if(q%parts!==part)return;const R=Math.ceil(Math.hypot(m.w,m.d)/2+9)*2,N=R*2,i0=Math.floor((m.x+3000)*2)-R,j0=Math.floor((m.z+2400)*2)-R,P=new Float32Array(N*N*3),row=Buffer.alloc(N*3);for(let y=0;y<N;y++){if(j0+y<0||j0+y>=9600)continue;fs.readSync(I,row,0,N*3,((j0+y)*12000+Math.max(0,i0))*3);for(let x=0;x<N*3;x++)P[y*N*3+x]=row[x]}
+const at=(x,z)=>(cl(Math.floor((z+2400)*2)-j0,0,N-1)*N+cl(Math.floor((x+3000)*2)-i0,0,N-1))*3;
+// how unlike the roof colours is each pixel: the reference is the middle of the mark
+const ref=[];for(let a=-.45;a<=.46;a+=.15)for(let b=-.45;b<=.46;b+=.15){const i=at(m.x+a*m.w,m.z+b*m.d);ref.push([P[i],P[i+1],P[i+2]])}
+const lk=new Float32Array(N*N);for(let i=0;i<N*N;i++){let l=[];for(const r of ref)l.push(Math.hypot(P[i*3]-r[0],P[i*3+1]-r[1],P[i*3+2]-r[2]));l.sort((a,b)=>a-b);lk[i]=Math.min(1,l[4]/60)}
+const score=(x,z,w,d,a)=>{const c=Math.cos(a),s=Math.sin(a);let E=[0,0,0,0],n=9;for(let e=0;e<4;e++)for(let t=0;t<n;t++){const u=(t+.5)/n*1.84-.92,f=o=>{const U=e<2?u*w/2:(e<3?-1:1)*(w/2+o),V=e<2?(e<1?-1:1)*(d/2+o):u*d/2;return at(x+U*c-V*s,z+U*s+V*c)},i=f(-.7),j=f(.7);E[e]+=(Math.hypot(P[i]-P[j],P[i+1]-P[j+1],P[i+2]-P[j+2])/90+1.1*(lk[j/3]-lk[i/3]))/n}
+let g=0;for(let p=-.8;p<.9;p+=.4)for(let r=-.8;r<.9;r+=.4)g+=lk[at(x+p*w/2*c-r*d/2*s,z+p*w/2*s+r*d/2*c)/3];const mn=Math.min(...E);return(E[0]+E[1]+E[2]+E[3])/4+.5*mn-.9*g/25-.25*Math.abs(Math.log(w*d/(m.w*m.d*.82)))-.02*Math.hypot(x-m.x,z-m.z)};
+// marks give the upright bounding box, so a turned roof is smaller than its box
+let B={s:-9};const T=(x,z,w,d,a)=>{if(w<2||d<2)return;const s=score(x,z,w,d,a);if(s>B.s)B={x,z,w,d,a,s}};
+for(let a=0;a<1.57;a+=.087){const c=Math.cos(a),s=Math.sin(a),k=m.sq?1/(c+s):0;let W,D;if(m.sq)W=D=m.w*k*1.08;else{const q=c*c-s*s;if(Math.abs(q)>.3){W=(m.w*c-m.d*s)/q;D=(m.d*c-m.w*s)/q}if(!(W>3&&D>3&&W<40&&D<60)){W=m.w*.8;D=m.d*.8}}for(const f of[.9,1.1])for(const g of m.sq?[.85,1,1.18]:[.93,1.07])for(let i=-2;i<3;i++)for(let j=-2;j<3;j++)T(m.x+i,m.z+j,W*f*g,D*f/g,a)}
+for(const st of[.8,.4,.2])for(let r=0;r<5;r++){const o=B;for(const[i,v]of[['x',1],['z',1],['w',1],['d',1],['a',.08]])for(const g of[-st*v,st*v]){const n={...B};n[i]+=g;T(n.x,n.z,n.w,n.d,n.a)}if(o===B)break}
+const c=Math.cos(B.a),s=Math.sin(B.a),px=[];for(let p=-.8;p<.9;p+=.2)for(let r=-.8;r<.9;r+=.2){const i=at(B.x+p*B.w/2*c-r*B.d/2*s,B.z+p*B.w/2*s+r*B.d/2*c);px.push([P[i],P[i+1],P[i+2]])}const md=k=>px.map(p=>p[k]).sort((a,b)=>a-b)[px.length>>1];
+out.push({q,x:+B.x.toFixed(1),z:+B.z.toFixed(1),w:+B.w.toFixed(1),d:+B.d.toFixed(1),a:+B.a.toFixed(3),k:m.k,c:[md(0),md(1),md(2)],s:+B.s.toFixed(2)})});
+fs.writeFileSync(`data/orto/fit${part}.json`,JSON.stringify(out));console.log(part,out.length,'of',M.length);

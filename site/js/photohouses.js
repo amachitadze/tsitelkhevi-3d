@@ -3,7 +3,7 @@ import{L,rgb,hash,height,road,lerp}from'./core.js';import{signUV}from'./material
 const WC={W:[0,0xfffcf2],G:[1,0xaeaba3],B:[0,0xd8c8aa],R:[19,[.98,.9,.86]],O:[19,[1.3,1.02,.84]],P:[19,[1.16,1.13,1.16]],D:[19,[.8,.72,.7]],Y:[0,0xe6cf8c],C:[0,0xe9dec2],T:[0,0xe3b795],U:[0,0xa9c3d0],K:[4,0x7a6653]},FAR={R:0x96604c,O:0xb0714f,P:0xb48d80,D:0x74503f};
 const RC={S:0xd3d8d9,E:0xa8584a,A:0x9b9d98,K:0x5f5b57,N:0x4f8a66};
 const wallC=(h,i)=>{const[l,c]=WC[h.wl]||WC.C,k=(1.24+hash(i,1)*.14)*(l===19?.86:1);return[l,typeof c==='number'?rgb(c,k):c.map(v=>v*k)]};
-export const photoCol=(h,i)=>h.kd==='daily'?rgb(0xe5dfcf):rgb(FAR[h.wl]??WC[h.wl]?.[1]??0xe9dec2,.95),photoRoof=h=>rgb(RC[h.rf]||RC.S,h.sh==='f'?.8:1);
+export const photoCol=(h,i)=>h.kd==='daily'?rgb(0xe5dfcf):rgb(FAR[h.wl]??WC[h.wl]?.[1]??0xe9dec2,.95),photoRoof=h=>rgb(h.rc??RC[h.rf]??RC.S,h.sh==='f'?.8:1);
 const PLN=[.72,.7,.66],IR=[.3,.32,.34];
 const wins=(len,n,y,w,hh,door=-1)=>{const o=[],st=len/n;for(let i=0;i<n;i++)o.push(i===door?{x:st*(i+.5)-.5,y:y-.9,w:1,h:2.1,k:'door'}:{x:st*(i+.5)-w/2,y,w,h:hh});return o};
 function roof(b,h,w,d,top,rc,pc,pl){const o=.55,x=w/2+o,z=d/2+o,m=L.metal;
@@ -40,6 +40,7 @@ export function photoHouse(b,h,i){const r=k=>hash(i,k),w=h.w/2,d=h.d/2,[pl,pc]=w
 const solidBox=(b,o,ops=[])=>{const{w,d,pc,pl,H}=o;ring(b,-w,w,-d,d,-.5,H,ops,[],[],[],pc,pl)};
 const open3=(b,o,th=.2)=>{const{w,d,pc,pl,H}=o;b.box(0,-.5,-d+th/2,2*w,H+.5,th,pc,pl,.5,'t');for(const s of[-1,1])b.box(s*(w-th/2),-.5,0,th,H+.5,2*d,pc,pl,.5,'t');b.box(0,-.4,0,2*w,.5,2*d,PLN,L.plain,.4,'b')};
 const KIND={
+ glass(b,h){const w=h.w/2,d=h.d/2,lie=h.w>h.d,a=lie?d:w,l=lie?w:d,H=Math.min(3.2,a*1.05),n=7,c=rgb(0xe4ebe8),P=(t,s)=>{const u=-Math.cos(t*Math.PI)*a,y=Math.sin(t*Math.PI)*H;return lie?[s*l,y-.05,-u]:[u,y-.05,s*l]};for(let k=0;k<n;k++){const p=k/n,q=(k+1)/n,e=c.map(v=>v*(.92+k%2*.08));b.quad(P(p,1),P(q,1),P(q,-1),P(p,-1),e,L.plain);for(const s of[-1,1]){const m=P(.5,s);m[1]=0;b.tri(...(s>0?[P(p,s),m,P(q,s)]:[P(q,s),m,P(p,s)]),c.map(v=>v*.9),L.plain)}}},
  sh(b,h,i,o){const{w,H,r}=o,g=[];if(h.nw){const n=Math.max(1,Math.round(h.w/4.2)),W=Math.min(2.7,h.w/n-.5);b.dc=rgb([0x7d8f92,0x6c4a38,0x8a9a8d,0x9aa0a0][r(3)*4|0]);for(let k=0;k<n;k++)g.push({x:h.w/n*(k+.5)-W/2,y:-.02,w:W,h:Math.min(2.3,H-.35),k:'open'})}solidBox(b,o,g);for(const q of g)b.quad([-w+q.x,0,o.d-.15],[-w+q.x+q.w,0,o.d-.15],[-w+q.x+q.w,q.h,o.d-.15],[-w+q.x,q.h,o.d-.15],b.dc,L.gate,[.8]);roof(b,h,h.w,h.d,H,o.rc,o.pc,o.pl)},
  st(b,h,i,o){open3(b,o);roof(b,h,h.w,h.d,o.H,o.rc,o.pc,o.pl);b.box(0,.1,-o.d+.55,h.w*.7,.42,.4,rgb(0x8a6a48),L.wood)},
  shelter(b,h,i,o){const{w,d}=o,c=rgb(0xcfc4a8);b.box(0,-.3,0,2*w,.42,2*d,PLN,L.plain);for(const x of[-w+.4,-w/3,w/3,w-.4])b.box(x,.1,-d+.6,.3,2.5,.45,c,L.plaster,.5);b.quad([-w,2.5,-d],[w,2.5,-d],[w,3,d],[-w,3,d],c,L.plaster).quad([-w,2.7,d+.0],[w,2.7,d],[w,3.05,d],[-w,3.05,d],c,L.plaster).quad([w,2.8,-d],[-w,2.8,-d],[-w,3.05,d],[w,3.05,d],c,L.plaster);b.box(0,.5,-d+1,w*1.7,.07,.4,rgb(0x80563c),L.wood)},

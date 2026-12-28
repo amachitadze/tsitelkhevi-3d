@@ -39,6 +39,8 @@ const streams=[];for(const e of osm)if(e.type==='way'&&/river|stream/.test(e.tag
  for(const c of clip(catmull(e.geometry.map(g=>ll(g.lon,g.lat)),5)))streams.push({n:e.tags.name||'',w:big?9:ban?3.6:2,P:c})}
 for(const S of streams){const d=S.w>8?2.6:S.w>3?1.6:.9;let L=1e9;S.P=S.P.map(p=>{let m=1e9;for(const[a,b]of[[0,0],[12,0],[-12,0],[0,12],[0,-12]])m=Math.min(m,samp(Cf,p[0]+a,p[1]+b));L=Math.min(L,m-d);return[p[0],p[1],L]});
  const h=S.P.map(p=>p[2]);S.P.forEach((p,i)=>{let a=0,n=0;for(let k=-8;k<=8;k++)if(h[i+k]!==undefined){a+=h[i+k];n++}p[2]=a/n})}
+// the main road is moved onto the asphalt seen in the orthophoto (tools/survey/road.json: offset to the left normal)
+{const S=JSON.parse(fs.readFileSync('tools/survey/road.json'));let mx=0;for(const R of roads){if(R.c!=='secondary')continue;const Q=R.P.map(p=>[p[0],p[1]]);R.P.forEach((p,i)=>{const j=Math.min(i,Q.length-2),dx=Q[j+1][0]-Q[j][0],dz=Q[j+1][1]-Q[j][1],m=Math.hypot(dx,dz)||1;let a=0,n=0;for(const q of S){const d=Math.hypot(q[0]-p[0],q[1]-p[1]);if(d>60||Math.abs(q[3]*dx+q[4]*dz)/m<.6)continue;const k=Math.exp(-((d/22)**2));a+=k*q[2]*Math.sign(q[3]*dx+q[4]*dz);n+=k}if(n){p[0]-=dz/m*a/n;p[1]+=dx/m*a/n;mx=Math.max(mx,Math.abs(a/n))}})}log('main road moved by up to',mx.toFixed(1))}
 // ---------- road heights: one blurred field, plus bridge clearance
 for(const R of roads){for(const p of R.P)p[2]=samp(Cr,p[0],p[1]);
  R.P.forEach((p,i)=>{if(!p[3])return;let wl=-1e9;for(const S of streams)for(const q of S.P)if(Math.hypot(q[0]-p[0],q[1]-p[1])<12)wl=Math.max(wl,q[2]);p.need=wl+(R.w>5?3:2.4)});
@@ -67,28 +69,33 @@ const red=ch[0].map((v,i)=>v-ch[1][i]-.75*Math.max(0,ch[1][i]-ch[2][i])),rb=blur
 const H5=(i,j)=>j*SX+i,at=(x,z)=>clamp(Math.floor((z-z0)/5),0,SZ-1)*SX+clamp(Math.floor((x-x0)/5),0,SX-1);
 const hk=(x,z)=>clamp(Math.round((z-z0)/s),0,nz-1)*nx+clamp(Math.round((x-x0)/s),0,nx-1);
 // ---------- buildings: mapped ones + roofs seen from Sentinel-2
-const real=osm.filter(e=>e.type==='way'&&e.tags?.building).map(e=>({id:e.id,t:e.tags.building,n:e.tags.name||'',l:+e.tags['building:levels']||0,P:e.geometry.slice(0,-1).map(g=>ll(g.lon,g.lat).map(r2))})).filter(b=>b.P.every(inW));
+const real=osm.filter(e=>e.type==='way'&&e.tags?.building).map(e=>({id:e.id,t:e.tags.building,n:e.tags.name||'',l:+e.tags['building:levels']||0,P:e.geometry.slice(0,-1).map(g=>ll(g.lon,g.lat).map(r2))})).filter(b=>b.P.every(inW)&&![209543642,865315723].includes(b.id));// those two are gone on the orthophoto
+{const g=real.find(b=>b.id===284817284);if(g)g.P=[[-5.7,-10],[5.7,-10],[5.7,10],[-5.7,10]].map(([u,v])=>[r2(1494.8+u*.993+v*.12),r2(690.8-u*.12+v*.993)])}// the furniture workshop stands beside the mapped plot
 const cen=P=>[P.reduce((a,p)=>a+p[0],0)/P.length,P.reduce((a,p)=>a+p[1],0)/P.length];
 // along the village's own streets a fainter roof trace is enough
 const lived=(x,z)=>pip(outline,x,z)&&roads.some(R=>/resid|unclass|tert|service/.test(R.c)&&R.P.some(p=>Math.abs(p[0]-x)<38&&Math.abs(p[1]-z)<38&&Math.hypot(p[0]-x,p[1]-z)<38));
 const cand=[];for(let j=4;j<SZ-4;j++)for(let i=4;i<SX-4;i++){const k=H5(i,j),w=mnc[k]-mb[k],r=Math.min(red[k]-rb[k],red[k]-8),sc=Math.max(w/26,r/12);if(sc<1&&!(sc>.42&&nd[k]<.66&&lived(x0+(i+.5)*5,z0+(j+.5)*5)))continue;let ok=true;const f=(q)=>Math.max((mnc[q]-mb[q])/26,Math.min(red[q]-rb[q],red[q]-8)/12);for(let b=-2;b<=2&&ok;b++)for(let a=-2;a<=2;a++)if((a||b)&&f(H5(i+a,j+b))>sc+1e-6){ok=false;break}if(!ok)continue;
  const col=r>12&&w<45?1:mnc[k]>150?0:2;cand.push({x:x0+(i+.5)*5,z:z0+(j+.5)*5,sc,col,nd:nd[k],l:lum[k]})}
-// houses measured from the street pictures of the main road come first and are never invented over
-const SV=f=>JSON.parse(fs.readFileSync('tools/survey/'+f+'.json')),houses=[],path=SV('path'),onPath=(x,z,r)=>path.some(p=>Math.abs(p[0]-x)<r&&Math.abs(p[1]-z)<r&&Math.hypot(p[0]-x,p[1]-z)<r);cand.sort((a,b)=>b.sc-a.sc);const graves=osm.filter(e=>e.type==='way'&&(e.tags?.landuse==='cemetery'||e.tags?.leisure==='pitch'||e.tags?.landuse==='brownfield')).map(e=>e.geometry.map(g=>ll(g.lon,g.lat)));
+// every building: roofs marked on the orthophoto; looks from the street pictures where there are any
+const SV=f=>JSON.parse(fs.readFileSync('tools/survey/'+f+'.json')),houses=[],SH=SV('shift'),shf=(x,z)=>{let a=0,b=0,n=0;for(const q of SH){const d=Math.hypot(q[0]-x,q[1]-z);if(d>400)continue;const k=Math.exp(-((d/90)**2))+1e-9;a+=k*q[2];b+=k*q[3];n+=k}return n?[a/n,b/n]:[-6,0]},mvd=p=>{const q=shf(p[0],p[1]);return[r2(p[0]+q[0]),r2(p[1]+q[1]),...p.slice(2)]},path=SV('path').map(mvd),onPath=(x,z,r)=>path.some(p=>Math.abs(p[0]-x)<r&&Math.abs(p[1]-z)<r&&Math.hypot(p[0]-x,p[1]-z)<r);const graves=osm.filter(e=>e.type==='way'&&(e.tags?.landuse==='cemetery'||e.tags?.leisure==='pitch'||e.tags?.landuse==='brownfield')).map(e=>e.geometry.map(g=>ll(g.lon,g.lat)));
 const nearRoad=(x,z,cls)=>{let B=[1e9];for(const R of roads){if(cls&&!cls.test(R.c))continue;for(let q=1;q<R.P.length;q++){const a=R.P[q-1],b=R.P[q];if(Math.abs(a[0]-x)>140||Math.abs(a[1]-z)>140)continue;const[d,t]=segd(x,z,a,b);if(d-R.w/2<B[0])B=[d-R.w/2,Math.atan2(b[1]-a[1],b[0]-a[0]),a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,R]}}return B};
-let drop={};{let mv=0,out=0,mx=0;for(const h of SV('houses')){const c=Math.cos(h.a),s=Math.sin(h.a),fit=(x,z)=>{let m=1e9;for(const[u,v]of[[-1,-1],[0,-1],[1,-1],[1,0],[1,1],[0,1],[-1,1],[-1,0],[0,0]])m=Math.min(m,nearRoad(x+u*h.w/2*c-v*h.d/2*s,z+u*h.w/2*s+v*h.d/2*c)[0]);return m};let B=null;
- for(let r=0;r<=7&&!B;r+=.5)for(let k=0;k<(r?16:1);k++){const x=h.x+Math.cos(k*Math.PI/8)*r,z=h.z+Math.sin(k*Math.PI/8)*r;if(fit(x,z)>.7){B=[x,z,r];break}}if(!B){out++;continue}if(B[2]){mv++;mx=Math.max(mx,B[2])}
- const n=nearRoad(B[0]-s*h.d/2,B[1]+c*h.d/2,/secondary|tertiary|unclass|resid|service|track/),{id,x,z,top,...o}=h;houses.push({x:r1(B[0]),z:r1(B[1]),...o,s:1,id,top,r:0,f:h.kd||n[0]>45?0:1,gx:r1(n[2]),gz:r1(n[3])})}log('measured houses',houses.length,'nudged off a road',mv,'by up to',mx,'left out',out)}
-for(const c of cand){const D=k=>{drop[k]=(drop[k]||0)+1};if(!inW([c.x*1.02,c.z*1.02])){D('edge');continue}if(c.nd>.72){D('green');continue}
- if(onPath(c.x,c.z,38)){D('seen from the road');continue}const n=nearRoad(c.x,c.z,/secondary|tertiary|unclass|resid|service|track|foot/);if(n[0]>110){D('far');continue}if(graves.some(g=>pip(g,c.x,c.z))){D('grave');continue}
- let{x,z}=c;const big=c.l>205&&c.sc>3.2,w=r1(big?11+rnd()*3:9+rnd()*2.5),d=r1(big?9.5+rnd()*2:7.5+rnd()*1.8),need=d/2+4.6;
- if(n[0]<need){const a=n[0]+n[4].w/2||1,ux=(x-n[2])/a,uz=(z-n[3])/a;x=n[2]+ux*(need+n[4].w/2);z=n[3]+uz*(need+n[4].w/2)}
- if(nearRoad(x,z)[0]<d/2+1.5){D('road');continue}if(Dw[hk(x,z)]<9){D('water');continue}
- if(houses.some(h=>Math.hypot(h.x-x,h.z-z)<16.5)){D('dup');continue}if(real.some(b=>{const q=cen(b.P);return Math.hypot(q[0]-x,q[1]-z)<20})){D('mapped');continue}
- // front faces the road
- let a=n[1];const fx=n[2]-x,fz=n[3]-z;if(-Math.sin(a)*fx+Math.cos(a)*fz<0)a+=Math.PI;
- houses.push({x:r1(x),z:r1(z),a:r2(a),w,d,r:c.col,f:n[0]<60?1:0,gx:r1(n[2]),gz:r1(n[3])})}
-log('roof spots',cand.length,'houses',houses.length,'inside outline',houses.filter(h=>pip(outline,h.x,h.z)).length,JSON.stringify(drop),'mapped',real.length);
+let drop={};{const D=k=>{drop[k]=(drop[k]||0)+1},A=SV('aerial'),sm_=h=>/^(sh|st|super|shelter|mon|gaz)$/.test(h.kd||'')||h.k==='s';
+const pool=A.filter(h=>h.id&&!h.kd&&h.w*h.d>40),red=c=>(c>>16)>(c&255)+30;let mv=0,mx=0;
+for(const h of A){if(!inW([h.x*1.01,h.z*1.01])){D('edge');continue}if(graves.some(g=>pip(g,h.x,h.z))&&!h.id){D('grave');continue}
+ if(!h.id&&real.some(b=>pip(b.P,h.x,h.z)||Math.hypot(cen(b.P)[0]-h.x,cen(b.P)[1]-h.z)<5)){D('mapped');continue}
+ let{x,z,a,w,d}=h;const fit=(x,z)=>{const c=Math.cos(a),q=Math.sin(a);let m=1e9;for(const[u,v]of[[-1,-1],[0,-1],[1,-1],[1,0],[1,1],[0,1],[-1,1],[-1,0],[0,0]])m=Math.min(m,nearRoad(x+u*w/2*c-v*d/2*q,z+u*w/2*q+v*d/2*c)[0]);return m};
+ let B=null;const lim=sm_(h)?3.5:6;for(let r=0;r<=lim&&!B;r+=.5)for(let k=0;k<(r?16:1);k++){const X=x+Math.cos(k*Math.PI/8)*r,Z=z+Math.sin(k*Math.PI/8)*r;if(fit(X,Z)>.5){B=[X,Z,r];break}}if(!B){D('on a road');continue}if(B[2]){mv++;mx=Math.max(mx,B[2])}[x,z]=B;
+ if(!h.id&&Dw[hk(x,z)]<2){D('water');continue}
+ const n=nearRoad(x,z,/secondary|tertiary|unclass|resid|service|track/),fx=n[2]-x,fz=n[3]-z;
+ if(!h.id&&n[0]<900){let b=null;for(let k=0;k<4;k++){const t=h.a+k*Math.PI/2,q=-Math.sin(t)*fx+Math.cos(t)*fz;if(!b||q>b[0])b=[q,t,k]}a=b[1];if(b[2]%2)[w,d]=[d,w]}
+ const o={x:r1(x),z:r1(z),a:r2(a),w,d,rc:h.rc,s:1,gx:r1(n[2]),gz:r1(n[3])};
+ if(h.id){const{x:_x,z:_z,a:_a,w:_w,d:_d,...at}=h;houses.push({...o,...at,f:h.kd||n[0]>45?0:1});continue}
+ if(h.k==='g'){houses.push({...o,kd:'glass',u:1,f:0,fl:1,nw:0,wl:'W',sh:'h',ve:'0'});continue}
+ if(h.k==='s'){houses.push({...o,kd:'sh',u:1,f:0,fl:1,nw:1,wl:'WGDBK'[rnd()*5|0],sh:w>d?'s':'g',ve:'0'});continue}
+ // seen only from above: walls, windows and balcony like those of a photographed house of the same size
+ const L=pool.map(p=>[Math.abs(Math.log(p.w*p.d/(w*d)))+Math.abs(Math.log(p.w/w))*.7+(red(p.rc)===red(h.rc)?0:.25),p]).sort((a,b)=>a[0]-b[0]),p=L[rnd()*14|0][1];
+ houses.push({...o,f:n[0]<60?1:0,fl:w*d<62?1:p.fl,nw:p.nw,wl:p.wl,sh:w*d>75&&p.sh==='f'?'h':p.sh,ve:w<6.5?'0':p.ve})}log('nudged off a road',mv,'by up to',mx)}
+log('buildings',houses.filter(h=>h.id).length,'photographed',houses.filter(h=>h.u).length,'small','all',houses.length,'inside outline',houses.filter(h=>pip(outline,h.x,h.z)).length,JSON.stringify(drop),'mapped',real.length);
 // level pads
 const pad=(x,z,R,y)=>{for(let j=Math.ceil((z-R-4-z0)/s);j<=(z+R+4-z0)/s;j++)for(let i=Math.ceil((x-R-4-x0)/s);i<=(x+R+4-x0)/s;i++){const d=Math.hypot(x0+i*s-x,z0+j*s-z),k=j*nx+i;if(d<R+4&&Dr[k]>.8)H[k]=y+(H[k]-y)*sm(R,R+4,d)}};
 for(const h of houses){h.y=r2(H[hk(h.x,h.z)]);pad(h.x,h.z,Math.hypot(h.w,h.d)/2+.6,h.y);if(h.s){// eaves: measured against the camera, which rides 2.3 m above the road
@@ -96,11 +103,11 @@ for(const h of houses){h.y=r2(H[hk(h.x,h.z)]);pad(h.x,h.z,Math.hypot(h.w,h.d)/2+
 for(const b of real){const c=cen(b.P),R=Math.max(...b.P.map(p=>Math.hypot(p[0]-c[0],p[1]-c[1])));b.y=r2(H[hk(...c)]);pad(...c,R+1,b.y)}
 const pitch=osm.find(e=>e.id===209559365).geometry.map(g=>ll(g.lon,g.lat));{const c=cen(pitch);pad(...c,58,H[hk(...c)])}
 // ---------- fences and gates along the streets
-const fences=[];const hg={};const HC=60;houses.forEach((h,i)=>(hg[Math.floor(h.x/HC)+','+Math.floor(h.z/HC)]??=[]).push(i));
+const fences=[];const hg={};const HC=60;houses.forEach((h,i)=>h.u||(hg[Math.floor(h.x/HC)+','+Math.floor(h.z/HC)]??=[]).push(i));
 const nh2=(x,z)=>{let b=-1,m=1e9;const a=Math.floor(x/HC),c=Math.floor(z/HC);for(let i=-1;i<2;i++)for(let j=-1;j<2;j++)for(const k of hg[(a+i)+','+(c+j)]||[]){const d=Math.hypot(houses[k].x-x,houses[k].z-z);if(d<m){m=d;b=k}}return[b,m]};
-{let n=0;for(const f of SV('fences')){let cur=null;const end=()=>{if(cur&&cur.P.length>1){fences.push(cur);n++}cur=null};f.P.forEach((p,i)=>{const h=Math.max(0,nh2(p[0],p[1])[0]),bad=nearRoad(p[0],p[1])[0]<.25||houses.some(q=>q.s&&Math.abs(q.x-p[0])<16&&Math.abs(q.z-p[1])<16&&(()=>{const X=p[0]-q.x,Z=p[1]-q.z,c=Math.cos(q.a),s=Math.sin(q.a);return Math.abs(X*c+Z*s)<q.w/2+.1&&Math.abs(-X*s+Z*c)<q.d/2+.1})());if(bad){end();return}if(cur&&cur.h!==h){cur.P.push(p);end()}cur??={h,k:f.k,c:f.c,t:f.h,P:[]};if(f.g?.includes(i))cur.G=cur.P.length;cur.P.push(p)});end()}log('measured fences',n)}
+{let n=0;for(const f of SV('fences')){f.P=f.P.map(mvd);let cur=null;const end=()=>{if(cur&&cur.P.length>1){fences.push(cur);n++}cur=null};f.P.forEach((p,i)=>{const h=Math.max(0,nh2(p[0],p[1])[0]),bad=nearRoad(p[0],p[1])[0]<.25||houses.some(q=>q.s&&Math.abs(q.x-p[0])<16&&Math.abs(q.z-p[1])<16&&(()=>{const X=p[0]-q.x,Z=p[1]-q.z,c=Math.cos(q.a),s=Math.sin(q.a);return Math.abs(X*c+Z*s)<q.w/2+.1&&Math.abs(-X*s+Z*c)<q.d/2+.1})());if(bad){end();return}if(cur&&cur.h!==h){cur.P.push(p);end()}cur??={h,k:f.k,c:f.c,t:f.h,P:[]};if(f.g?.includes(i))cur.G=cur.P.length;cur.P.push(p)});end()}log('measured fences',n)}
 for(const R of roads){if(!/secondary|tertiary|unclass|resid/.test(R.c)||R.c==='secondary')continue;const off=R.w/2+(R.c==='secondary'?3.2:1.9);for(const sd of[-1,1]){let cur=null;for(let q=0;q<R.P.length;q++){const p=R.P[q],a=R.P[Math.max(0,q-1)],b=R.P[Math.min(R.P.length-1,q+1)],L=Math.hypot(b[0]-a[0],b[1]-a[1])||1,x=p[0]-(b[1]-a[1])/L*off*sd,z=p[1]+(b[0]-a[0])/L*off*sd;
-  const[hi,hd]=nh2(x,z);const k=hk(x,z);const ok=hi>=0&&!onPath(x,z,14)&&hd<(houses[hi].s?22:34)&&!p[3]&&Dw[k]>4&&nearRoad(x,z)[0]>1.5&&!graves.some(g=>pip(g,x,z));
+  const[hi,hd]=nh2(x,z);const k=hk(x,z);const ok=hi>=0&&!onPath(x,z,14)&&hd<(houses[hi].id?26:46)&&!p[3]&&Dw[k]>4&&nearRoad(x,z)[0]>1.5&&!graves.some(g=>pip(g,x,z));
   if(!ok||(cur&&cur.h!==hi)){if(cur){if(ok)cur.P.push([r1(x),r1(z)]);if(cur.P.length>1)fences.push(cur)}cur=null}if(ok){cur??={h:hi,P:[]};cur.P.push([r1(x),r1(z)])}}if(cur&&cur.P.length>1)fences.push(cur)}}
 log('fences',fences.length);
 // ---------- colour + splat
@@ -125,7 +132,7 @@ fs.writeFileSync('site/data/height.png',PNG.sync.write(hp,{colorType:2}));
 const flat=(P,n)=>P.flatMap(p=>[r1(p[0]),r1(p[1]),...(n>2?[r2(p[2])]:[]),...(n>3?[p[3]?1:0]:[])]);
 const ex=[];for(const R of roads){for(let q=1;q<R.P.length;q++){const a=R.P[q-1],b=R.P[q],A=pip(outline,a[0],a[1]),B=pip(outline,b[0],b[1]);if(A!==B&&/secondary|tertiary|unclass|resid/.test(R.c)){const o=A?[a,b]:[b,a],[lon,lat]=inv(b[0],b[1]);ex.push({lon:+lon.toFixed(5),lat:+lat.toFixed(5),heading:Math.round((Math.atan2(o[1][0]-o[0][0],-(o[1][1]-o[0][1]))*180/Math.PI+360)%360),road:R.n||'უსახელო გზა',y:r1(b[2]),class:R.c})}}}
 const area=(id)=>osm.find(e=>e.id===id)?.geometry.map(g=>ll(g.lon,g.lat).map(r1));
-fs.writeFileSync('site/data/world.json',JSON.stringify({base,outline:outline.map(p=>p.map(r1)),roads:roads.map(R=>({c:R.c,n:R.n,w:R.w,p:R.paved?1:0,P:flat(R.P,4)})),poles:SV('poles').map(p=>[p.x,p.z]),streams:streams.map(S=>({n:S.n,w:S.w,P:flat(S.P,3)})),real,houses,fences,
+fs.writeFileSync('site/data/world.json',JSON.stringify({base,outline:outline.map(p=>p.map(r1)),roads:roads.map(R=>({c:R.c,n:R.n,w:R.w,p:R.paved?1:0,P:flat(R.P,4)})),poles:SV('poles').map(p=>mvd([p.x,p.z]).slice(0,2).map(r1)),streams:streams.map(S=>({n:S.n,w:S.w,P:flat(S.P,3)})),real,houses,fences,
  areas:{pitch:area(209559365),market:area(366105498),gamgeoba:area(366106866),graves:[209561347,209559790,1147932960,1354628021,1354628041].map(area).filter(Boolean)}}));
 fs.copyFileSync('data/outline.geojson','site/outline.geojson');
 fs.writeFileSync('site/region.json',JSON.stringify({format:'georgia-3d/1',id:'c22248cfa3',name:{ka:'წითელხევი',en:'Tsitelkhevi'},origin:[42.7501,42.0960],bbox:[42.7210,42.0804,42.7792,42.1117],outline:'outline.geojson',units:'metres, x east, y up, z south',start:{lon:42.7612,lat:42.0893,heading:0},entry:'index.html?at={lon},{lat},{heading}',exits:ex,credits:'credits.json',version:'1'},null,1));

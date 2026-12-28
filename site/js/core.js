@@ -20,7 +20,7 @@ export async function loadData(tick,sites=[]){
  for(const R of D.roads){const P=[];for(let i=0;i<R.P.length;i+=4)P.push([R.P[i],R.P[i+1],R.P[i+2],R.P[i+3]]);R.P=P;let L=0;R.D=P.map((p,i)=>i?L+=Math.hypot(p[0]-P[i-1][0],p[1]-P[i-1][1]):0);R.len=L;R.rank=['secondary','tertiary','unclassified','residential','service','track','path','footway'].indexOf(R.c);R.lift=.075-R.rank*.007}
  for(const R of D.streams){const P=[];for(let i=0;i<R.P.length;i+=3)P.push([R.P[i],R.P[i+1],R.P[i+2]]);R.P=P}
  // clear houses and trees where a hand-built place stands
- const g=sp.c.getContext('2d');D.places=sites.map(q=>({...q,p:ll(q.lon,q.lat)}));for(const q of D.places){const[x,z]=q.p,r=q.r||0;if(!r)continue;for(const h of D.houses)if(!h.s&&Math.hypot(h.x-x,h.z-z)<r+7)h.skip=1;for(let j=-Math.ceil(r/S);j<=r/S;j++)for(let i=-Math.ceil(r/S);i<=r/S;i++)if(Math.hypot(i,j)*S<r){const k=((Math.floor((z-Z0)/S)+j)*2400+Math.floor((x-X0)/S)+i)*4;sp.d[k]=0;if(q.hard){sp.d[k+2]=Math.max(sp.d[k+2],170)}else if(q.grass){sp.d[k+1]=0;sp.d[k+2]=0}}}
+ const g=sp.c.getContext('2d');D.places=sites.map(q=>({...q,p:ll(q.lon,q.lat)}));for(const q of D.places){const[x,z]=q.p,r=q.r||0;if(!r)continue;for(const h of D.houses)if(!h.id&&Math.hypot(h.x-x,h.z-z)<r+(h.u?2:4))h.skip=1;for(let j=-Math.ceil(r/S);j<=r/S;j++)for(let i=-Math.ceil(r/S);i<=r/S;i++)if(Math.hypot(i,j)*S<r){const k=((Math.floor((z-Z0)/S)+j)*2400+Math.floor((x-X0)/S)+i)*4;sp.d[k]=0;if(q.hard){sp.d[k+2]=Math.max(sp.d[k+2],170)}else if(q.grass){sp.d[k+1]=0;sp.d[k+2]=0}}}
  g.putImageData(new ImageData(sp.d,sp.w,sp.h),0,0);index();
 }
 // ---- queries: everything standing on the ground reads these
@@ -32,7 +32,7 @@ export const putLine=(a,b,o)=>{const n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])
 export const putBox=(x,z,r,o)=>{for(let i=-r;i<r+HG;i+=HG)for(let j=-r;j<r+HG;j+=HG)put(x+Math.min(i,r),z+Math.min(j,r),o)};
 export function*around(x,z){const seen=new Set();for(let i=-1;i<2;i++)for(let j=-1;j<2;j++){const a=grid.get(cell(x+i*HG,z+j*HG));if(a)for(const o of a)if(!seen.has(o)){seen.add(o);yield o}}}
 function index(){for(const R of D.roads)for(let i=1;i<R.P.length;i++)putLine(R.P[i-1],R.P[i],{k:'road',R,i});
- for(const h of D.houses)if(!h.s){const c=Math.cos(h.a),s=Math.sin(h.a);for(const[u,v]of[[-1,-1],[1,-1],[1,1],[-1,1]]){const r=road(h.x+u*h.w/2*c-v*h.d/2*s,h.z+u*h.w/2*s+v*h.d/2*c);if(r&&r.d<.2)h.skip=1}}
+ for(const h of D.houses)if(!h.id){const c=Math.cos(h.a),s=Math.sin(h.a);for(const[u,v]of[[-1,-1],[1,-1],[1,1],[-1,1]]){const r=road(h.x+u*h.w/2*c-v*h.d/2*s,h.z+u*h.w/2*s+v*h.d/2*c);if(r&&r.d<.2)h.skip=1}}
  for(const h of D.houses)if(!h.skip)putBox(h.x,h.z,8,{k:'box',x:h.x,z:h.z,c:Math.cos(h.a),s:Math.sin(h.a),w:h.w/2+.2,d:h.d/2+.2});
  for(const b of D.real)for(let i=0;i<b.P.length;i++)putLine(b.P[i],b.P[(i+1)%b.P.length],{k:'seg',a:b.P[i],b:b.P[(i+1)%b.P.length],r:.3})}
 export const segNear=(x,z,a,b)=>{const dx=b[0]-a[0],dz=b[1]-a[1],t=clamp(((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz||1),0,1);return[Math.hypot(x-a[0]-dx*t,z-a[1]-dz*t),t]};

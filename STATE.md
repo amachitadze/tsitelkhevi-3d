@@ -44,3 +44,12 @@
 - pair.mjs + join.mjs put photo and game side by side from the same spot; 25 places viewed.
 - Known: depth of a house is guessed where no side wall was seen; 18 houses placed by outline only; one shed left out (stood on a road); fence kind is one per run.
 - Side streets have no open photos. The state registry orthophoto (maps.gov.ge) would show every roof, its reuse terms are unclear: ask the user.
+
+## 2026-12-28, v8 (user agreed to the state registry orthophoto as a reference)
+- NAPR orthophoto (tiles in data/orto, git-ignored, never shipped) used to look at only: 2599 roofs marked by eye in tools/survey/roofs.txt, snapped by rfit.mjs, duplicates removed by keep.mjs. Reuse terms are not stated by the agency; credits.json says so.
+- match2.mjs pairs the photographed houses with roofs by the direction seen from the camera; merge.mjs writes tools/survey/aerial.json (2579 buildings, 219 with photo notes) and shift.json (the photo survey stood 6 m off, up to 14 m in places; fences, poles and camera path are moved by it). roadfit.mjs -> road.json: the main road moved onto the asphalt by up to 5.9 m.
+- bake.mjs takes every house from aerial.json. Sentinel roof spots are not used for houses any more. h.id = photographed, h.u = shed or greenhouse. 2 mapped buildings no longer exist and are dropped; the Gaia workshop is moved.
+- Houses without a photo: walls, storeys, windows are borrowed from a photographed house of similar size and roof. 40 or so photographed buildings have no clear roof of their own and stand at the shifted photo place.
+- Rides: 385/438/427 calls, 1.78/1.91/1.92M tris, single building step max 2.3 ms (frame spikes to 12 ms when three tests run together, 8 ms alone), 0 stuck, 0 jumps.
+- Known: small unpaved lanes can lie up to about 4 m beside the photo; the tiles date from 2022 or earlier; some roofs under trees are missed.
+- Not checked: real phone, live fps, sounds by ear, signed-out opening.

@@ -425,28 +425,6 @@
  },
  {
   "group": "ხმები",
-  "name": "Fast bicycle ride 3",
-  "author": "unfa, Freesound",
-  "url": "https://freesound.org/people/unfa/sounds/160158/",
-  "license": "CC0 1.0",
-  "changed": "მოიჭრა, გახდა ერთარხიანი MP3, გათანაბრდა ხმის დონე",
-  "files": [
-   "snd/ride.mp3"
-  ]
- },
- {
-  "group": "ხმები",
-  "name": "bicycle_bell.wav",
-  "author": "madvedj, Freesound",
-  "url": "https://freesound.org/people/madvedj/sounds/380694/",
-  "license": "CC0 1.0",
-  "changed": "მოიჭრა, გახდა ერთარხიანი MP3, გათანაბრდა ხმის დონე",
-  "files": [
-   "snd/bell.mp3"
-  ]
- },
- {
-  "group": "ხმები",
   "name": "bees and birds 170601_1190.wav",
   "author": "klankbeeld, Freesound",
   "url": "https://freesound.org/people/klankbeeld/sounds/397069/",
@@ -542,12 +520,13 @@
   "license": "SIL OFL 1.1",
   "changed": "უცვლელი",
   "files": [
-   "lib/font.woff2"
+   "lib/font.woff2",
+   "lib/latin.woff2"
   ]
  },
  {
   "group": "საკუთარი",
-  "name": "სახლები, ღობეები, ველოსიპედი, ხეების აწყობა, სიმინდი და ვაზი, სათადარიგო ხმები, კრამიტისა და ფანჯრის ტექსტურები, საწყისი სურათი",
+  "name": "სახლები, ღობეები, მოტოციკლი, პარაპლანი, ხეების აწყობა, სიმინდი და ვაზი, ძრავისა და ნაბიჯების ხმა, კრამიტისა და ფანჯრის ტექსტურები, საწყისი სურათი",
   "author": "შექმნილია ამ თამაშისთვის კოდით (Claude)",
   "url": "",
   "license": "თამაშის ნაწილი",

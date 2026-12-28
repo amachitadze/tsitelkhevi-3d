@@ -59,7 +59,7 @@ void main(){vec4 z=inv*vec4(q,1.,1.);vec3 d=normalize(z.xyz/z.w-eye);
  free(t){if(t.isExternalTexture){if(this.pool.length<4)this.pool.push(t.sourceTexture);else this.g.r.getContext().deleteTexture(t.sourceTexture);return}t.source.data?.close?.();t.dispose()}
  // nearest place on the chain of pictures
  where(x,z){const P=this.P;let b=null;const t=i=>{const p=P[i],q=P[i+1];if(!q||q.s!==p.s)return;const u=q.g[0]-p.g[0],v=q.g[1]-p.g[1],f=clamp(((x-p.g[0])*u+(z-p.g[1])*v)/(u*u+v*v),0,1),d=Math.hypot(p.g[0]+u*f-x,p.g[1]+v*f-z);if(!b||d<b.d)b={i,f,d}};for(let i=this.k-4;i<this.k+5;i++)if(i>=0&&i<P.length)t(i);if(!b||b.d>25)for(let i=0;i<P.length;i++)t(i);if(b)this.k=b.i;return b}
- set(v){this.on=v;this.u.oOn.value=v?1:0;document.body.classList.toggle('real',v);const e=document.getElementById('real');if(e){e.hidden=false;e.setAttribute('aria-pressed',v)}}
+ set(v){this.on=v;this.u.oOn.value=v?1:0;document.body.classList.toggle('real',v);this.g.ui?.sync()}
  update(dt){const g=this.g,b=g.bike,p=b.p,s=g.sky.sun.shadow;const fly=this.on&&b.fly;for(const L of[g.drawn,g.pl.blocks])for(const q of L){const o=q.m||q;if(fly)o.visible=false;else if(this.was)o.visible=true}this.was=fly;this.u.oFly.value=clamp(this.u.oFly.value+(fly?dt:-dt)*1.5,0,1);s.intensity=fly?0:this.on?.55:1;
   if(this.on){const i=clamp(Math.floor((p.x+3000)/T-LX/2+.5),0,24-LX),j=clamp(Math.floor((p.z+2400)/T-LX/2+.5),0,19-LX);if(this.q<4){const L=[];for(let y=0;y<LX;y++)for(let x=0;x<LX;x++)L.push([i+x,j+y,Math.hypot((i+x+.5)*T-3000-p.x,(j+y+.5)*T-2400-p.z)]);L.sort((a,b)=>a[2]-b[2]);for(const[x,y]of L){if(this.q>=4)break;this.tile(x,y)}}
    this.pump();if(this.fade)this.fade=this.fade.filter(([v,l,k])=>{if(this.id[l]!==k)return 0;v.z=Math.min(1,v.z+dt*2.5);return v.z<1})}

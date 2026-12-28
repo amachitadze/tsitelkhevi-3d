@@ -1,19 +1,5 @@
 [
  {
-  "id": "ride",
-  "name": "Fast bicycle ride 3",
-  "author": "unfa",
-  "url": "https://freesound.org/people/unfa/sounds/160158/",
-  "license": "http://creativecommons.org/publicdomain/zero/1.0/"
- },
- {
-  "id": "bell",
-  "name": "bicycle_bell.wav",
-  "author": "madvedj",
-  "url": "https://freesound.org/people/madvedj/sounds/380694/",
-  "license": "http://creativecommons.org/publicdomain/zero/1.0/"
- },
- {
   "id": "birds",
   "name": "bees and birds 170601_1190.wav",
   "author": "klankbeeld",

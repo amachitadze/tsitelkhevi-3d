@@ -64,3 +64,11 @@
 - Known: poles and signs close to the road bend at fence height, near trees double briefly between two photos, some passing cars leave a smear, house walls in flight are drawn.
 - Not checked: real phone, live fps, sounds by ear.
 - One failed download used to stop the game (seen once in the private page, exact file unknown); main.js now tries each up to five times and shows the reason. Tested with 46 files failing once.
+
+## 2026-12-29, v10: own look, motorcycle, walking, paraglider (user approved the drawing in design/, which is not in git)
+- Look: red #a8121c, ink #2b1013, mint #a9dcc7, Noto Sans Georgian with its width axis (lib/font.woff2, lib/latin.woff2), title in Mtavruli capitals. js/start.js: the edge of the red field on the start page is the real main road; the motorcycle rides along it while loading.
+- js/rider.js replaces bike.js: modes moto, walk, fly (G.bike.go(mode)). js/gear.js: motorcycle and paraglider built by code. Leaving the machine puts it at the road side. From the air a change of mode first lands; E held in the air lands on foot.
+- Engine, horn and steps are synthesised in sound.js; the bicycle recordings are removed.
+- Controls: one menu (places, search, time, photo or drawing, sound, help), three-way mode switch, draggable big map.
+- Checked in a headless browser: all mode changes live, 338 calls and 1.78M triangles on the ride, fine photos keep up at 86 km/h, search, night, phone sizes 390x844 and 844x390.
+- Not checked: real phone, sounds by ear.

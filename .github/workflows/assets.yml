@@ -5,7 +5,7 @@ on:
       mode:
         description: what to do
         type: choice
-        options: [search, get, photos, survey]
+        options: [search, get, photos, survey, pano]
         default: search
 permissions:
   contents: read
@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: {node-version: 22}
-      - if: inputs.mode == 'get'
+      - if: inputs.mode == 'get' || inputs.mode == 'pano'
         run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
       - name: run
         env:
@@ -26,7 +26,7 @@ jobs:
           MODE: ${{ inputs.mode }}
         run: |
           set -o pipefail
-          node tools/assets.mjs "$MODE" | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "$MODE" = pano ]; then node tools/pano.mjs; else node tools/assets.mjs "$MODE"; fi | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: inputs.mode != 'search'
         with:

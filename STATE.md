@@ -35,3 +35,4 @@
 - New start page, toolbar, drawn map, gloves. Own code; the Dedoplistskaro site has no licence, so nothing was copied.
 - Rides: max 426 calls, 2.09M tris, tile job 5.2-6.5 ms (goal 6), 0 stuck. Tyre gap 1-25 cm, never below ground. Longest gap in the main road's row: 59 m.
 - Not checked: real phone, live fps, sounds by ear, signed-out opening. Models carry real car brands.
+- Later fix: Eric, Carla and Claudia have a T rest pose; life.py turns limb and twist bones onto Nathan's rest pose before copying the walk (their upper arms had vanished into the body).

@@ -23,6 +23,21 @@ if kind in('nathan','sophia','eric','carla','claudia'):
         SB={short(b.name):b.name for b in sa.data.bones};TB={short(b.name):b.name for b in arm.data.bones};N=16
         N=12;order=[b.name for b in arm.data.bones]          # parents come first
         sr={k:(sa.matrix_world@sa.data.bones[n].matrix_local).to_quaternion() for k,n in SB.items()};tr={k:(arm.matrix_world@arm.data.bones[n].matrix_local).to_quaternion() for k,n in TB.items()}
+        # rest poses differ (arms down / arms out): turn each limb bone's rest onto the source's rest direction first
+        def rdir(ar,nm,k,Q):
+            c=next((x for x in ({'upperarm':'lowerarm','lowerarm':'hand','upperleg':'lowerleg','lowerleg':'foot'}.get(re.sub(r'_[lr]$','',k),''),) if x),None)
+            if not c or c+k[-2:] not in Q:return None
+            h=lambda n:(ar.matrix_world@ar.data.bones[n].matrix_local).translation
+            return (h(Q[c+k[-2:]])-h(nm)).normalized()
+        for k in list(tr):
+            if k not in SB:continue
+            ds,dt=rdir(sa,SB[k],k,SB),rdir(arm,TB[k],k,TB)
+            if ds and dt:
+                print('OUT rest',k,round(math.degrees(ds.angle(dt)),1));q=dt.rotation_difference(ds);tr[k]=q@tr[k];tw=k[:-2]+'_twist'+k[-2:]
+                if tw in tr:tr[tw]=q@tr[tw]
+        for sd in('_l','_r'):
+            if 'lowerarm'+sd in TB and 'hand'+sd in SB:
+                ds,dt=rdir(sa,SB['lowerarm'+sd],'lowerarm'+sd,SB),rdir(arm,TB['lowerarm'+sd],'lowerarm'+sd,TB);tr['hand'+sd]=dt.rotation_difference(ds)@tr['hand'+sd]
         sh=(sa.matrix_world@sa.data.bones[SB['hip']].matrix_local).translation;th=(arm.matrix_world@arm.data.bones[TB['hip']].matrix_local).translation;ratio=th.z/sh.z
         iw=arm.matrix_world.inverted();print('OUT miss',[k for k in SB if k not in TB][:6],'ratio',round(ratio,3))
         def rt(f):

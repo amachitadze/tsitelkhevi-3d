@@ -13,7 +13,16 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: {node-version: 22}
-      - run: node tools/dist.mjs
+      - run: node tools/dist.mjs --piradi
+      # the family page: its photos come encrypted from the release and open only with the code
+      - name: family page
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PIRADI_KEY: ${{ secrets.PIRADI_KEY }}
+          PIRADI_CODE: ${{ secrets.PIRADI_CODE }}
+        run: |
+          gh release download piradi -p piradi.tar && tar -xf piradi.tar -C dist/piradi && rm piradi.tar || echo "no photos yet"
+          node tools/piradi.mjs wrap
       - uses: actions/upload-pages-artifact@v3
         with: {path: dist}
       - uses: actions/deploy-pages@v4

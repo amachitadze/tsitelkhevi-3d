@@ -1,13 +1,14 @@
 // The photo edition: the state aerial picture on the ground and roofs, the real street panoramas on the main road.
-// Runs only where site/real/ exists (private copy); the public game never asks for it.
+// Runs only in the private copy (site/real/) and on the family page, where g.file opens the encrypted files; the public game never asks for it.
 import{THREE,D,U,surface,height,clamp,smooth}from'./core.js';import{M}from'./materials.js';
 const T=256,LX=5,PX=1024,Y1=1454/2048;// aerial tile size m, window, tile px; the panoramas are cut below Y1
 const V='varying vec3 oW;varying vec3 oN;\n';
 export class Real{
- static async make(g){const r=new Real();r.g=g;const j=await(await fetch('real/index.json')).json();r.P=j.panos;r.ids=j.blob?await(await fetch('real/blob.json')).json():{};r.packs=new Map();r.have=new Set(j.tiles);await r.aerial();r.street();r.set(true);return r}
+ static async make(g){const r=new Real();r.g=g;const j=JSON.parse(await(await r.file('index')).text());r.P=j.panos;r.ids=j.blob?await(await fetch('real/blob.json')).json():{};r.packs=new Map();r.have=new Set(j.tiles);await r.aerial();r.street();r.set(true);return r}
+ async file(n){if(this.g.file)return this.g.file(n);const r=await fetch(this.ids?.[n]?'/_blob/'+this.ids[n]:n==='index'?'real/index.json':n==='base'?'real/base.jpg':'real/pk/'+n+'.webp');if(!r.ok)throw Error(r.status);return r.blob()}
  // picture i of a kind: several are joined in one file (light and fine street pictures below each other, aerial tiles 4 x 2)
- async item(kind,i,opt){const[n,c,w,h]={l:[12,1,1024,364],p:[4,1,4096,1454],a:[8,4,1024,1024]}[kind],f=Math.floor(i/n),k=i%n,key=kind+f,P=this.packs;let e=P.get(key);if(!e){e=fetch(this.ids[key]?'/_blob/'+this.ids[key]:'real/pk/'+key+'.webp').then(r=>{if(!r.ok)throw Error(r.status);return r.blob()});e.catch(()=>setTimeout(()=>P.delete(key),4000));let m=0;for(const q of[...P.keys()].reverse())if(q[0]===kind&&++m>(kind==='a'?12:5))P.delete(q)}else P.delete(key);P.set(key,e);return createImageBitmap(await e,(k%c)*w,Math.floor(k/c)*h,w,h,{premultiplyAlpha:'none',colorSpaceConversion:'none',...opt})}
- async aerial(){const r=this.g.r,gl=r.getContext(),t=await new THREE.TextureLoader().loadAsync('real/base.jpg');t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;t.flipY=false;
+ async item(kind,i,opt){const[n,c,w,h]={l:[12,1,1024,364],p:[4,1,4096,1454],a:[8,4,1024,1024]}[kind],f=Math.floor(i/n),k=i%n,key=kind+f,P=this.packs;let e=P.get(key);if(!e){e=this.file(key);e.catch(()=>setTimeout(()=>P.delete(key),4000));let m=0;for(const q of[...P.keys()].reverse())if(q[0]===kind&&++m>(kind==='a'?12:5))P.delete(q)}else P.delete(key);P.set(key,e);return createImageBitmap(await e,(k%c)*w,Math.floor(k/c)*h,w,h,{premultiplyAlpha:'none',colorSpaceConversion:'none',...opt})}
+ async aerial(){const r=this.g.r,gl=r.getContext(),t=await new THREE.TextureLoader().loadAsync(URL.createObjectURL(await this.file('base')));t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;t.flipY=false;
   const lv=11,tx=gl.createTexture();r.state.activeTexture(gl.TEXTURE0);r.state.bindTexture(gl.TEXTURE_2D_ARRAY,tx);gl.texStorage3D(gl.TEXTURE_2D_ARRAY,lv,gl.SRGB8_ALPHA8,PX,PX,LX*LX);for(const[k,v]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D_ARRAY,k,v);
   const an=gl.getExtension('EXT_texture_filter_anisotropic');if(an)gl.texParameterf(gl.TEXTURE_2D_ARRAY,an.TEXTURE_MAX_ANISOTROPY_EXT,this.g.phone?4:8);
   const ex=new THREE.ExternalTexture(tx);ex.isDataArrayTexture=true;this.tx=tx;this.id=new Array(LX*LX).fill(-1);this.q=0;this.up=[];

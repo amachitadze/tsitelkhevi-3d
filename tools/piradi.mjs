@@ -1,0 +1,14 @@
+// The family page /piradi. Its photos are never stored in the clear outside this computer.
+//   node tools/piradi.mjs pack   on this computer: makes a new random key, encrypts site/real/ into data/piradi.tar, stores the key as the
+//                                GitHub secret PIRADI_KEY (through gh, never on disk or on screen) and uploads the tar as a release file
+//   node tools/piradi.mjs wrap   in the pages workflow: closes that key with the family's code (secret PIRADI_CODE) into dist/piradi/key.json
+import fs from'fs';import path from'path';import{webcrypto as C,randomBytes}from'crypto';import{execFileSync}from'child_process';
+const te=new TextEncoder(),b64=b=>Buffer.from(b).toString('base64'),N=1000000,same=s=>s.normalize('NFKC').toLowerCase().replace(/[\s\-_.,]+/g,'');
+const seal=async(k,data,name)=>{const iv=randomBytes(12);return Buffer.concat([iv,Buffer.from(await C.subtle.encrypt({name:'AES-GCM',iv,additionalData:te.encode(name)},k,data))])};
+export async function pack(from,to,raw){const k=await C.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt']);fs.rmSync(to,{recursive:true,force:true});fs.mkdirSync(to,{recursive:true});let n=0,s=0;
+ for(const f of['index.json','base.jpg',...fs.readdirSync(from+'/pk').map(f=>'pk/'+f)]){const name=f.replace('pk/','').replace(/\.\w+$/,''),o=await seal(k,fs.readFileSync(path.join(from,f)),name);fs.writeFileSync(path.join(to,name),o);n++;s+=o.length}console.log('encrypted',n,'files',(s/1e6).toFixed(0)+' MB')}
+export async function wrap(out,raw,code){fs.mkdirSync(path.dirname(out),{recursive:true});const c=same(code||'');let j;if(!raw?.length||!c)j={no:'missing'};else if(c.length<10)j={no:'short'};else{const salt=randomBytes(16),b=await C.subtle.importKey('raw',te.encode(c),'PBKDF2',false,['deriveKey']),w=await C.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt,iterations:N},b,{name:'AES-GCM',length:256},false,['encrypt']);j={salt:b64(salt),n:N,key:b64(await seal(w,raw,'key'))}}
+ fs.writeFileSync(out,JSON.stringify(j));console.log('family page:',j.no?'closed, code '+j.no:'ready')}
+if(process.argv[2]==='pack'){const raw=randomBytes(32),gh=(a,o)=>execFileSync('gh',a,{stdio:['pipe','inherit','inherit'],...o});await pack('site/real','data/piradi/d',raw);execFileSync('tar',['-cf','piradi.tar','-C','piradi','d'],{cwd:'data'});fs.rmSync('data/piradi',{recursive:true});
+ gh(['secret','set','PIRADI_KEY'],{input:b64(raw)});try{execFileSync('gh',['release','view','piradi'],{stdio:'ignore'})}catch{gh(['release','create','piradi','--title','piradi','--notes','Encrypted files of the family page. They open only with the code.'])}gh(['release','upload','piradi','data/piradi.tar','--clobber']);console.log('uploaded')}
+if(process.argv[2]==='wrap')await wrap('dist/piradi/key.json',Buffer.from(process.env.PIRADI_KEY||'','base64'),process.env.PIRADI_CODE);

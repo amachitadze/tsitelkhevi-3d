@@ -6,6 +6,7 @@ const fail=m=>start.fail(m);
 const again=async f=>{for(let k=0;;k++)try{return await f()}catch(e){if(k>3)throw e;await new Promise(r=>setTimeout(r,500*2**k))}};
 {const get=window.fetch.bind(window);window.fetch=(u,o)=>again(async()=>{const r=await get(u,o);if(!r.ok&&r.status!==404)throw Error(u+' '+r.status);return r});const P=THREE.TextureLoader.prototype,one=P.loadAsync;P.loadAsync=function(u,p){return again(()=>one.call(this,u,p).catch(e=>{throw e instanceof Error?e:Error(u)}))}}
 async function boot(){
+ if(document.documentElement.dataset.lock){const k=await import('./lock.js');await k.unlock();G.file=k.file;start.fit()}
  let r;try{const o={alpha:false,antialias:true,powerPreference:'high-performance'};r=new THREE.WebGLRenderer({canvas:G.canvas,context:G.canvas.getContext('webgl2',o),...o})}catch(e){return fail('ბრაუზერმა 3D ვერ ჩართო. სცადე სხვა ბრაუზერი ან ჩართე აპარატული აჩქარება.')}
  G.r=r;const phone=matchMedia('(pointer:coarse)').matches;G.phone=phone;G.pr=Math.min(devicePixelRatio,phone?1.4:1.6);r.setPixelRatio(G.pr);r.toneMapping=THREE.ACESFilmicToneMapping;r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFShadowMap;r.autoClear=false;r.info.autoReset=false;r.shadowMap.autoUpdate=false;
  let n=0;const tick=()=>{n++;start.set(Math.min(88,n/27*88))};

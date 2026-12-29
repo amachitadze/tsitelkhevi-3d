@@ -41,6 +41,13 @@ for(const S of streams){const d=S.w>8?2.6:S.w>3?1.6:.9;let L=1e9;S.P=S.P.map(p=>
  const h=S.P.map(p=>p[2]);S.P.forEach((p,i)=>{let a=0,n=0;for(let k=-8;k<=8;k++)if(h[i+k]!==undefined){a+=h[i+k];n++}p[2]=a/n})}
 // the main road is moved onto the asphalt seen in the orthophoto (tools/survey/road.json: offset to the left normal)
 {const S=JSON.parse(fs.readFileSync('tools/survey/road.json'));let mx=0;for(const R of roads){if(R.c!=='secondary')continue;const Q=R.P.map(p=>[p[0],p[1]]);R.P.forEach((p,i)=>{const j=Math.min(i,Q.length-2),dx=Q[j+1][0]-Q[j][0],dz=Q[j+1][1]-Q[j][1],m=Math.hypot(dx,dz)||1;let a=0,n=0;for(const q of S){const d=Math.hypot(q[0]-p[0],q[1]-p[1]);if(d>60||Math.abs(q[3]*dx+q[4]*dz)/m<.6)continue;const k=Math.exp(-((d/22)**2));a+=k*q[2]*Math.sign(q[3]*dx+q[4]*dz);n+=k}if(n){p[0]-=dz/m*a/n;p[1]+=dx/m*a/n;mx=Math.max(mx,Math.abs(a/n))}})}log('main road moved by up to',mx.toFixed(1))}
+// lanes laid on the orthophoto by hand (tools/survey/lanes.json); beyond their ends the correction fades out over 60 m
+for(const q of JSON.parse(fs.readFileSync('tools/survey/lanes.json'))){const di=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),C=roads.filter(R=>R.c===q.c);
+ if(q.join){const R=C.find(R=>di(R.P[0],q.near)<3||di(R.P.at(-1),q.near)<3);if(di(R.P[0],q.near)<3)R.P[0]=[...q.join,0,0];else R.P[R.P.length-1]=[...q.join,0,0];continue}
+ const nr=(R,p)=>R.P.reduce((m,v,i)=>di(v,p)<di(R.P[m],p)?i:m,0),R=C.map(R=>[Math.max(di(R.P[nr(R,q.P[0])],q.P[0]),di(R.P[nr(R,q.P.at(-1))],q.P.at(-1))),R]).sort((a,b)=>a[0]-b[0])[0][1];
+ let L=q.P,i0=nr(R,L[0]),i1=nr(R,L.at(-1));if(i0>i1){L=[...L].reverse();[i0,i1]=[i1,i0]}const N=[];for(let i=1;i<L.length;i++){const m=di(L[i],L[i-1]),n=Math.max(1,Math.round(m/4));for(let j=i>1?1:0;j<=n;j++)N.push([L[i-1][0]+(L[i][0]-L[i-1][0])*j/n,L[i-1][1]+(L[i][1]-L[i-1][1])*j/n,0,0])}
+ const fade=(i,e,o)=>{const w=Math.max(0,1-di(R.P[i],R.P[e])/60);return[R.P[i][0]+o[0]*w,R.P[i][1]+o[1]*w,0,R.P[i][3]]},A=[N[0][0]-R.P[i0][0],N[0][1]-R.P[i0][1]],B=[N.at(-1)[0]-R.P[i1][0],N.at(-1)[1]-R.P[i1][1]];
+ R.P=[...R.P.slice(0,i0).map((_,i)=>fade(i,i0,A)),...N,...R.P.slice(i1+1).map((_,i)=>fade(i1+1+i,i1,B))];R.w=q.w;if(q.paved)R.paved=true;log('lane laid',N.length,'points, was off by',Math.hypot(...A).toFixed(1),Math.hypot(...B).toFixed(1))}
 // ---------- road heights: one blurred field, plus bridge clearance
 for(const R of roads){for(const p of R.P)p[2]=samp(Cr,p[0],p[1]);
  R.P.forEach((p,i)=>{if(!p[3])return;let wl=-1e9;for(const S of streams)for(const q of S.P)if(Math.hypot(q[0]-p[0],q[1]-p[1])<12)wl=Math.max(wl,q[2]);p.need=wl+(R.w>5?3:2.4)});
@@ -81,7 +88,8 @@ const SV=f=>JSON.parse(fs.readFileSync('tools/survey/'+f+'.json')),houses=[],SH=
 const nearRoad=(x,z,cls)=>{let B=[1e9];for(const R of roads){if(cls&&!cls.test(R.c))continue;for(let q=1;q<R.P.length;q++){const a=R.P[q-1],b=R.P[q];if(Math.abs(a[0]-x)>140||Math.abs(a[1]-z)>140)continue;const[d,t]=segd(x,z,a,b);if(d-R.w/2<B[0])B=[d-R.w/2,Math.atan2(b[1]-a[1],b[0]-a[0]),a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,R]}}return B};
 let drop={};{const D=k=>{drop[k]=(drop[k]||0)+1},A=SV('aerial'),sm_=h=>/^(sh|st|super|shelter|mon|gaz)$/.test(h.kd||'')||h.k==='s';
 const pool=A.filter(h=>h.id&&!h.kd&&h.w*h.d>40),red=c=>(c>>16)>(c&255)+30;let mv=0,mx=0;
-for(const h of A){if(!inW([h.x*1.01,h.z*1.01])){D('edge');continue}if(graves.some(g=>pip(g,h.x,h.z))&&!h.id){D('grave');continue}
+for(const h of A){if(Math.hypot(h.x-1494.2,h.z-687)<2)continue;// the former furniture workshop
+ if(!inW([h.x*1.01,h.z*1.01])){D('edge');continue}if(graves.some(g=>pip(g,h.x,h.z))&&!h.id){D('grave');continue}
  if(!h.id&&real.some(b=>pip(b.P,h.x,h.z)||Math.hypot(cen(b.P)[0]-h.x,cen(b.P)[1]-h.z)<5)){D('mapped');continue}
  let{x,z,a,w,d}=h;const fit=(x,z)=>{const c=Math.cos(a),q=Math.sin(a);let m=1e9;for(const[u,v]of[[-1,-1],[0,-1],[1,-1],[1,0],[1,1],[0,1],[-1,1],[-1,0],[0,0]])m=Math.min(m,nearRoad(x+u*w/2*c-v*d/2*q,z+u*w/2*q+v*d/2*c)[0]);return m};
  let B=null;const lim=sm_(h)?3.5:6;for(let r=0;r<=lim&&!B;r+=.5)for(let k=0;k<(r?16:1);k++){const X=x+Math.cos(k*Math.PI/8)*r,Z=z+Math.sin(k*Math.PI/8)*r;if(fit(X,Z)>.5){B=[X,Z,r];break}}if(!B){D('on a road');continue}if(B[2]){mv++;mx=Math.max(mx,B[2])}[x,z]=B;

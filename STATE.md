@@ -89,3 +89,11 @@
 - Not certain: the banner on the shop is not legible, the game writes the shop's name there; backs of the buildings; the exact species and place of single trees.
 - Checked: same viewpoints as the photos, 308 calls and 1.78M triangles at most along the quarter, 540 points on the road free but two brushes with something small, flight, landing, big map.
 - data/same.mjs draws the game from the places of the photos.
+
+## 2026-12-29, v14: the lane above the shop and the road to the next turning (user marked it on the map)
+- tools/survey/lanes.json: the north lane and the south lane were 3 to 6 m off; their middle lines are now read from the orthophoto and applied in bake.mjs.
+- js/landmarks/lane.js: from the 2025-08-31 street pictures: white gate, gas pipe, stamped green gate, field stone walls, pole, well ring, bin, sign, the peach house and the block house, the fences and gates down the road, flat peach house, rounded shed, brick kiosk, bus stop, yellow and turquoise fences. Only from the orthophoto: everything up the lane (houses, sheds, drives, trees, field rows); colours and fence kinds there are guesses.
+- core.js: a place may have several `zones`; `keep`, `nopipe`. New drawn surfaces: cinder, panel, panelr, panely, rusty, cross.
+- js/post.js: last render pass: contact shadows from depth (SSAO), glow, sun shafts, blur above 6 m/s, colour grade, ACES at the end. Off on phones, in the full photo view, with ?plain, and switched off when the computer is slow. js/air.js: dust and single leaves.
+- Checked: views from the photo places, 1026 road points (only walking animals or people in the way), 312 calls and 1.79M triangles at most, median frame 21 to 23 ms against 18 without the pass (headless, 1600x900), night, dawn, flight, landing, photo ride.
+- Not checked: real phone.

@@ -97,3 +97,9 @@
 - js/post.js: last render pass: contact shadows from depth (SSAO), glow, sun shafts, blur above 6 m/s, colour grade, ACES at the end. Off on phones, in the full photo view, with ?plain, and switched off when the computer is slow. js/air.js: dust and single leaves.
 - Checked: views from the photo places, 1026 road points (only walking animals or people in the way), 312 calls and 1.79M triangles at most, median frame 21 to 23 ms against 18 without the pass (headless, 1600x900), night, dawn, flight, landing, photo ride.
 - Not checked: real phone.
+
+## 2026-12-29, v15: volume clouds, HDR sky light, clear lanes, natural flight colours (user's notes)
+- js/clouds.js: ray-marched clouds (3D noise made at start), the dome is redrawn in 72 strips and blended; also in the photo edition's flight and on phones (fewer steps). sky.js turns the same sky into an HDR environment (PMREM) for light and reflections; computed from the hour, no photographed HDRI file. Off on phones.
+- plants.js clear(): no crown or bush may reach over a road; it is moved, drawn smaller or left out. In the lane also fewer bushes and one row of poles (`nopole`).
+- real.js, flight: meadow, field, forest, water and road in natural plain colours, faint contours; houses unchanged. The final pass (post.js) had washed the flight out since v14: it is now skipped there.
+- Checked: 24639 plants by the roads, none over one; 312 calls, 1.77M triangles, median frame 22 ms; photo ride 17/19 ms; flight, landing. Not checked: real phone, /piradi with the code live.

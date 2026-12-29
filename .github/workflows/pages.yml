@@ -22,6 +22,7 @@ jobs:
           PIRADI_CODE: ${{ secrets.PIRADI_CODE }}
         run: |
           gh release download piradi -p piradi.tar && tar -xf piradi.tar -C dist/piradi && rm piradi.tar || echo "no photos yet"
+          rm -f dist/piradi/d/a[0-9]* dist/piradi/d/base  # the aerial picture is not used any more
           node tools/piradi.mjs wrap
       - uses: actions/upload-pages-artifact@v3
         with: {path: dist}

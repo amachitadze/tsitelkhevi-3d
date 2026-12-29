@@ -21,6 +21,8 @@ export async function loadData(tick,sites=[]){
  for(const R of D.streams){const P=[];for(let i=0;i<R.P.length;i+=3)P.push([R.P[i],R.P[i+1],R.P[i+2]]);R.P=P}
  // clear houses and trees where a hand-built place stands
  const g=sp.c.getContext('2d');D.places=sites.map(q=>({...q,p:ll(q.lon,q.lat)}));for(const q of D.places){const[x,z]=q.p,r=q.r||0;if(!r)continue;for(const h of D.houses)if(!h.id&&Math.hypot(h.x-x,h.z-z)<r+(h.u?2:4))h.skip=1;for(let j=-Math.ceil(r/S);j<=r/S;j++)for(let i=-Math.ceil(r/S);i<=r/S;i++)if(Math.hypot(i,j)*S<r){const k=((Math.floor((z-Z0)/S)+j)*2400+Math.floor((x-X0)/S)+i)*4;sp.d[k]=0;if(q.hard){sp.d[k+2]=Math.max(sp.d[k+2],170)}else if(q.grass){sp.d[k+1]=0;sp.d[k+2]=0}}}
+ // a quarter built by hand: nothing scattered inside its line, some houses corrected or replaced
+ for(const q of D.places)if(q.zone){D.zone=q.zone;for(const P of q.hardAt){const X=P.map(p=>p[0]),Y=P.map(p=>p[1]);for(let z=Math.min(...Y);z<Math.max(...Y);z+=S/2)for(let x=Math.min(...X);x<Math.max(...X);x+=S/2)if(inPoly(P,x,z)){const k=((z-Z0)/S|0)*2400+((x-X0)/S|0);sp.d[k*4]=0;sp.d[k*4+2]=235}}const near=(x,z)=>D.houses.find(h=>Math.hypot(h.x-x,h.z-z)<1);for(const[x,z]of q.skip)near(x,z).skip=1;for(const[x,z,o]of q.add)D.houses.push({...near(x,z),...o});const by=(f,P)=>P.some(([x,z])=>f.P.some(p=>Math.hypot(p[0]-x,p[1]-z)<2.4));D.fences=D.fences.filter(f=>!by(f,q.open));for(const[x,z]of q.entry)for(const f of D.fences){const i=f.P.findIndex((p,i)=>i&&Math.hypot((p[0]+f.P[i-1][0])/2-x,(p[1]+f.P[i-1][1])/2-z)<2);if(i>0)f.G=i-1}for(const[x,z,o]of q.set)Object.assign(near(x,z),o);D.real=D.real.filter(b=>!q.gone.includes(b.id));for(const b of D.real)Object.assign(b,q.real_[b.id]);D.fences=D.fences.filter(f=>{const m=f.P[f.P.length>>1];return!(f.c&&inZone(...m))})}
  g.putImageData(new ImageData(sp.d,sp.w,sp.h),0,0);index();
 }
 // ---- queries: everything standing on the ground reads these
@@ -39,6 +41,7 @@ export const segNear=(x,z,a,b)=>{const dx=b[0]-a[0],dz=b[1]-a[1],t=clamp(((x-a[0
 export function road(x,z){let best=null,bd=1e9;for(const o of around(x,z))if(o.k==='road'){const a=o.R.P[o.i-1],b=o.R.P[o.i],[d,t]=segNear(x,z,a,b),e=d-o.R.w/2;if(e<bd){bd=e;best={d:e,R:o.R,i:o.i,t,y:lerp(a[2],b[2],t)+o.R.lift,br:a[3]&&b[3]}}}return best}
 export function surface(x,z){const g=height(x,z),r=road(x,z);return r&&r.d<1.6?Math.max(g,r.d<.3?r.y:lerp(r.y,g,(r.d-.3)/1.3)):g}
 export const inPoly=(P,x,z)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++)if((P[i][1]>z)!=(P[j][1]>z)&&x<(P[j][0]-P[i][0])*(z-P[i][1])/(P[j][1]-P[i][1])+P[i][0])c=!c;return c};
+export const inZone=(x,z)=>!!D.zone&&x>1360&&x<1620&&z>780&&z<950&&inPoly(D.zone,x,z);
 export const centre=P=>[P.reduce((a,p)=>a+p[0],0)/P.length,P.reduce((a,p)=>a+p[1],0)/P.length];
 // ---- layers of the shared texture array
 export const L={plaster:0,block:1,stone:2,metal:3,wood:4,tile:5,window:6,gate:7,asphalt:8,gravel:9,grass:10,forest:11,soil:12,plain:13,mesh:14,bark:15,sign:16,leaf:17,door:18,brick:19};

@@ -1,3 +1,2 @@
-import{L,rgb,D,centre,flag,board,face,height,bench}from'./util.js';
-export default{id:'school',name:'ტ. კვირიკაშვილის საჯარო სკოლა',lon:42.76713,lat:42.0877,r:0,real:'სამი კორპუსის ნამდვილი კონტური OSM-იდან, სართულიანობა და ფასადი შეფასებული',build(b,y){const B=D.real.filter(q=>D.schoolIds.has(q.id)),c=centre(B.map(q=>centre(q.P))),f=face(c[0]-22,c[1],9);b.at(f.x,y(f.x,f.z),f.z,f.a);flag(b,-3,0);board(b,1.6,1.9,.6,3.4,.55,3);bench(b,6,0);
- const p=[c[0]+30,c[1]+4];b.at(p[0],y(...p),p[1],0);for(const s of[-1,1]){b.tube([s*8,-.3,0],[s*8,3.2,0],.06,[.7,.7,.7],L.plain,6);b.box(s*7.7,2.7,0,.05,1,1.6,[.9,.9,.9],L.plain)}}};
+// The school itself is drawn from its mapped outline (buildings.js); storeys and colour are read from the street pictures, see quarter.js.
+export default{id:'school',name:'ტ. კვირიკაშვილის საჯარო სკოლა',lon:42.76713,lat:42.0877,r:0,real:'სამი კორპუსის ნამდვილი კონტური, სამი სართული ქუჩის ფოტოებიდან',build(){}};

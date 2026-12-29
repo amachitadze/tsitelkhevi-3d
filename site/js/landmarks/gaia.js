@@ -1,2 +1,0 @@
-import{L,rgb,D,centre,face,board,hash}from'./util.js';
-export default{id:'gaia',name:'ავეჯის ცეხი „გაია“',lon:42.76817,lat:42.0898,r:0,real:'ადგილი და ზომა რეესტრის აეროფოტოდან, კედლები მიახლოებული',build(b,y){const f=face(...this.p,17);b.at(f.x,y(f.x,f.z),f.z,f.a);board(b,0,1.9,10.5,3.6,.6,4);const q=b.w(13,0,3);b.at(q[0],y(q[0],q[2]),q[2],f.a);for(let s=0;s<3;s++)for(let l=0;l<5;l++)for(let k=0;k<5;k++)b.box(s*1.7,.12+l*.17,k*.26-.6,.0+1.4,.1,.22,rgb(0xb98c5a,.8+hash(s,l,k)*.35),L.wood,1)}};

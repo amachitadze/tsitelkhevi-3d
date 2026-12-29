@@ -81,3 +81,11 @@
 - signs.js: the green corner shop stands on its measured footprint (879.4, 698.8), shape read from the street photos. The Machitadze shop and the art school had an invented second building over the real house: now only the name is added to the measured house.
 - real.js, photos: standing still, the eye rests on the nearest panorama, where the picture has no distortion; moving, it glides from one to the next (calm()), and beside the road the picture keeps more of its own shape (own in the shader). Checked at 0 to 50 km/h. Left: a faint smear under parked cars for a moment between two pictures.
 - real.js, flight: the aerial picture is gone. plain() draws paper, contour lines every 5 and 25 m, roads, water, forest and every house as a red-roofed block; chart() paints the lines once at the first take-off. The aerial files are no longer requested.
+
+## 2026-12-29, v13: the quarter around the Machitadze shop, built by hand (user: this is the home area)
+- js/landmarks/quarter.js: shop with garage, forecourt, blue fence, workshop, art school (one storey), fences and gates on both sides of the road from x 1369 to 1606, school railing, path and trees. All read from the 2025-08-31 street pictures; positions from the aerial. Its `zone` keeps random trees, crops and generated fences out; `skip`, `set`, `add`, `open`, `entry` correct houses, sheds and fences (applied in core.js).
+- School: three storeys, pale walls, light roof from the photos; the invented flag, bench, board and goalposts are gone. Plants: species 6 spruce, 7 fan palm.
+- Gaia (furniture workshop) no longer exists (user): building, place, label and bake rule removed. Opposite it the roofs, drives and sheds follow the aerial; walls, storeys, balconies, fence kinds there are guesses, no street photo exists.
+- Not certain: the banner on the shop is not legible, the game writes the shop's name there; backs of the buildings; the exact species and place of single trees.
+- Checked: same viewpoints as the photos, 308 calls and 1.78M triangles at most along the quarter, 540 points on the road free but two brushes with something small, flight, landing, big map.
+- data/same.mjs draws the game from the places of the photos.

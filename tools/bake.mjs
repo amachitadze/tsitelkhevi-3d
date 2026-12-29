@@ -70,7 +70,7 @@ const H5=(i,j)=>j*SX+i,at=(x,z)=>clamp(Math.floor((z-z0)/5),0,SZ-1)*SX+clamp(Mat
 const hk=(x,z)=>clamp(Math.round((z-z0)/s),0,nz-1)*nx+clamp(Math.round((x-x0)/s),0,nx-1);
 // ---------- buildings: mapped ones + roofs seen from Sentinel-2
 const real=osm.filter(e=>e.type==='way'&&e.tags?.building).map(e=>({id:e.id,t:e.tags.building,n:e.tags.name||'',l:+e.tags['building:levels']||0,P:e.geometry.slice(0,-1).map(g=>ll(g.lon,g.lat).map(r2))})).filter(b=>b.P.every(inW)&&![209543642,865315723].includes(b.id));// those two are gone on the orthophoto
-{const g=real.find(b=>b.id===284817284);if(g)g.P=[[-5.7,-10],[5.7,-10],[5.7,10],[-5.7,10]].map(([u,v])=>[r2(1494.8+u*.993+v*.12),r2(690.8-u*.12+v*.993)])}// the furniture workshop stands beside the mapped plot
+{const i=real.findIndex(b=>b.id===284817284);if(i>=0)real.splice(i,1)}// the furniture workshop no longer stands
 const cen=P=>[P.reduce((a,p)=>a+p[0],0)/P.length,P.reduce((a,p)=>a+p[1],0)/P.length];
 // along the village's own streets a fainter roof trace is enough
 const lived=(x,z)=>pip(outline,x,z)&&roads.some(R=>/resid|unclass|tert|service/.test(R.c)&&R.P.some(p=>Math.abs(p[0]-x)<38&&Math.abs(p[1]-z)<38&&Math.hypot(p[0]-x,p[1]-z)<38));
